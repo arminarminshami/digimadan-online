@@ -90,68 +90,33 @@
   }
 }
 
-/* ویجت فشرده قیمت فلزات اصلی و خاک/کلوخه */
-.home-price-strip,
-.home-ore-strip {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 5px;
-  padding: 2px 1px 0;
-}
-
-.home-price-mini,
-.home-ore-mini {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  justify-content: center;
-  gap: 2px;
-  padding: 7px 9px;
-  border: 1px solid var(--color-border);
-  border-radius: 10px;
-  background: var(--color-white);
-  color: var(--color-ink);
-  text-decoration: none;
-}
-
-.home-price-mini span,
-.home-ore-mini span {
-  overflow: hidden;
-  color: var(--color-ink-soft);
-  font-size: .63rem;
-  line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.home-price-mini strong,
-.home-ore-mini strong {
-  overflow: hidden;
-  font-size: .76rem;
-  line-height: 1.4;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.home-price-mini em { font-size: .58rem; font-style: normal; font-weight: 800; }
-.home-price-mini .is-up { color: #27915e; }
-.home-price-mini .is-down { color: #c44e42; }
-.home-ore-strip { margin-top: 6px; }
-.home-ore-mini { border-color: #e4d7c5; background: #fffaf2; }
-.home-ore-mini--gold { border-color: #d8b55c; background: #fff8e5; }
-.home-ore-mini--warning { border-color: #e7b6a7; background: #fff8f5; }
-.home-ore-mini--muted { background: #f2f1ee; }
-.home-ore-mini small { color: #9b572e; font-size: .58rem; }
+/* جدول یکپارچه قیمت‌ها با خطوط مشکی و بدون اسکرول افقی */
+.home-price-table-wrap { overflow: hidden; border: 1px solid #171717; border-radius: 8px; background: #fff; }
+.home-price-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .69rem; }
+.home-price-table th,
+.home-price-table td { padding: 7px 6px; border: 1px solid #171717; line-height: 1.55; text-align: right; vertical-align: middle; }
+.home-price-table thead th { background: #202020; color: #fff; font-size: .68rem; font-weight: 800; }
+.home-price-table tbody tr:nth-child(even) { background: #faf7f1; }
+.home-price-table th:first-child,
+.home-price-table td:first-child { width: 16%; color: var(--color-ink-soft); }
+.home-price-table th:nth-child(2),
+.home-price-table td:nth-child(2) { width: 38%; }
+.home-price-table th:nth-child(3),
+.home-price-table td:nth-child(3) { width: 31%; }
+.home-price-table th:last-child,
+.home-price-table td:last-child { width: 15%; color: var(--color-ink-soft); }
+.home-price-table td a { color: var(--color-ink); font-weight: 700; text-decoration: none; }
+.home-price-table__number { color: #9b572e; font-weight: 800; font-variant-numeric: tabular-nums; white-space: normal; overflow-wrap: anywhere; }
+.home-price-table__number small { display: block; font-size: .57rem; font-weight: 800; }
+.home-price-table__number .is-up { color: #27915e; }
+.home-price-table__number .is-down { color: #c44e42; }
 .home-prices-compact__note { margin: 5px 2px 0; color: var(--color-ink-soft); font-size: .64rem; line-height: 1.7; }
 
-@media (max-width: 760px) {
-  .home-price-strip,
-  .home-ore-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
-  .home-price-mini,
-  .home-ore-mini { padding: 6px 7px; }
-}
-
-@media (max-width: 430px) {
-  .home-price-strip,
-  .home-ore-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) {
+  .home-price-table { font-size: .63rem; }
+  .home-price-table th, .home-price-table td { padding: 6px 4px; }
+  .home-price-table th:first-child, .home-price-table td:first-child { width: 18%; }
+  .home-price-table th:nth-child(2), .home-price-table td:nth-child(2) { width: 35%; }
+  .home-price-table th:nth-child(3), .home-price-table td:nth-child(3) { width: 32%; }
+  .home-price-table th:last-child, .home-price-table td:last-child { width: 15%; }
 }

@@ -209,18 +209,21 @@ export default function Home() {
       <DepthSection className="section home-prices-compact" depth={0.9}>
         <div className="container">
           <div className="home-prices-compact__head"><h2 className="home-prices-compact__title"><span className="home-prices-compact__dot" />قیمت‌های اصلی و خاک/کلوخه</h2><Link to="/prices" className="section-link">مشاهده همه ←</Link></div>
-          {!loading && <div className="home-price-strip" aria-label="قیمت‌های اصلی فلزات">{prices.map((item) => {
-            const value = item.price_values?.[0] || item.price_values
-            const price = Number(value?.current_value)
-            if (!price) return null
-            const change = priceChangePercent(item)
-            return <Link to="/prices" className="home-price-mini" key={item.key}><span>{item.label_fa}</span><strong>{formatPriceValue(item)}</strong>{change != null && <em className={change >= 0 ? 'is-up' : 'is-down'}>{change >= 0 ? '▲' : '▼'} {Math.abs(change).toLocaleString('fa-IR', { maximumFractionDigits: 1 })}٪</em>}</Link>
-          })}</div>}
-          <div className="home-ore-strip" aria-label="قیمت مرجع خاک و کلوخه">{ORE_MARKET_TABLES.map((table) => {
-            const row = table.key === 'gold' ? oreMarket?.rows?.[0] : table.rows?.[0]
-            const value = row ? (table.key === 'gold' ? `${compactPrice(row.pricePerTon)} تومان/تن` : typeof row[1] === 'number' ? `${compactPrice(row[1])} تومان/تن` : row[1]) : 'داده معتبر موجود نیست'
-            return <Link to="/prices#ore-market-prices" className={`home-ore-mini home-ore-mini--${table.tone || 'default'}`} key={table.key}><span>{table.title} · {table.material}</span><strong>{value}</strong><small>{table.status}</small></Link>
-          })}</div>
+          <div className="home-price-table-wrap"><table className="home-price-table" aria-label="قیمت کامل فلزات و خاک و کلوخه"><thead><tr><th>گروه</th><th>ماده معدنی</th><th>قیمت کامل</th><th>وضعیت</th></tr></thead><tbody>
+            {!loading && prices.map((item) => {
+              const value = item.price_values?.[0] || item.price_values
+              const price = Number(value?.current_value)
+              if (!price) return null
+              const change = priceChangePercent(item)
+              return <tr key={item.key}><td>فلز اصلی</td><td><Link to="/prices">{item.label_fa}</Link></td><td className="home-price-table__number">{formatPriceValue(item)}{change != null && <small className={change >= 0 ? 'is-up' : 'is-down'}> {change >= 0 ? '▲' : '▼'} {Math.abs(change).toLocaleString('fa-IR', { maximumFractionDigits: 1 })}٪</small>}</td><td>زنده</td></tr>
+            })}
+            {ORE_MARKET_TABLES.map((table) => {
+              const rows = table.key === 'gold' ? oreMarket?.rows?.map((row) => Number(row.pricePerTon)) : table.rows?.filter((row) => typeof row[1] === 'number').map((row) => row[1])
+              const validRows = rows?.filter((value) => Number.isFinite(value)) || []
+              const value = validRows.length ? validRows.length === 1 ? `${compactPrice(validRows[0])} تومان / تن` : `از ${compactPrice(Math.min(...validRows))} تا ${compactPrice(Math.max(...validRows))} تومان / تن` : 'داده معتبر موجود نیست'
+              return <tr key={`ore-${table.key}`}><td>خاک / کلوخه</td><td><Link to="/prices#ore-market-prices">{table.title} — {table.material}</Link></td><td className="home-price-table__number">{value}</td><td>{table.status}</td></tr>
+            })}
+          </tbody></table></div>
           <p className="home-prices-compact__note">قیمت‌های خاک و کلوخه، مرجع یا آگهی منتشرشده‌اند و قیمت قطعی معامله نیستند.</p>
         </div>
       </DepthSection>
