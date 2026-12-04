@@ -47,7 +47,7 @@ function setJsonLd(data) {
  * آن‌ها را می‌بیند، اما خزنده‌های هوش مصنوعی (GPTBot و...) که JS اجرا
  * نمی‌کنند فقط تگ‌های پیش‌فرض داخل index.html را می‌بینند.
  */
-export function useSeo({ title, description, image, path, jsonLd, noIndex } = {}) {
+export function useSeo({ title, description, image, path, jsonLd, keywords, noIndex } = {}) {
   useEffect(() => {
     const fullTitle = title ? `${title} | ${SITE_NAME}` : `${SITE_NAME} | آگهی‌های معدن و مواد معدنی`
     const url = path ? `${SITE_URL}${path}` : SITE_URL
@@ -55,6 +55,7 @@ export function useSeo({ title, description, image, path, jsonLd, noIndex } = {}
 
     document.title = fullTitle
     setMetaTag('name', 'description', description)
+    setMetaTag('name', 'keywords', keywords)
     setLinkTag('canonical', url)
 
     setMetaTag('name', 'robots', noIndex ? 'noindex, nofollow' : 'index, follow')
@@ -75,7 +76,7 @@ export function useSeo({ title, description, image, path, jsonLd, noIndex } = {}
     setJsonLd(jsonLd)
 
     return () => setJsonLd(null)
-  }, [title, description, image, path, noIndex, JSON.stringify(jsonLd)])
+  }, [title, description, image, path, keywords, noIndex, JSON.stringify(jsonLd)])
 }
 
 // ---------------- سازنده‌های داده‌ی ساختاریافته (Schema.org) ----------------

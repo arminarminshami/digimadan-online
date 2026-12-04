@@ -27,6 +27,7 @@ const BOT_PATTERN = new RegExp(
     'claudebot', 'claude-user', 'claude-searchbot', 'anthropic-ai',
     'perplexitybot', 'perplexity-user', 'bytespider', 'ccbot',
     'meta-externalagent', 'cohere-ai', 'youbot', 'diffbot', 'amazonbot',
+    'googlebot', 'google-inspectiontool',
     'bingbot', 'yandexbot', 'duckduckbot', 'baiduspider', 'applebot',
     'facebookexternalhit', 'twitterbot', 'linkedinbot', 'telegrambot',
     'whatsapp', 'discordbot',
@@ -40,6 +41,7 @@ const PRERENDER_PATHS = [
   /^\/ads\/[^/]+$/,
   /^\/articles\/[^/]+$/,
   /^\/minerals$/,
+  /^\/prices$/,
 ]
 
 function esc(s) {
@@ -273,6 +275,64 @@ async function renderArticle(env, SITE_URL, slug) {
   })
 }
 
+async function renderPrices(env, SITE_URL) {
+  const metals = (await sb(env, 'price_items?is_active=eq.true&select=key,label_fa,unit,sort_order,price_values(current_value,updated_at)&order=sort_order.asc&limit=20')) || []
+  let goldOre = null
+  try {
+    const response = await fetch(`${env.VITE_SUPABASE_URL}/functions/v1/gold-ore-market-price`, { headers: { Accept: 'application/json' } })
+    if (response.ok) goldOre = await response.json()
+  } catch {}
+
+  const liveRows = metals
+    .filter((item) => item.price_values?.[0]?.current_value != null)
+    .map((item) => `<tr><th scope="row">${esc(item.label_fa)}</th><td>${esc(Number(item.price_values[0].current_value).toLocaleString('fa-IR'))}</td><td>${esc(item.unit || 'واحد منبع')}</td></tr>`)
+    .join('\n')
+  const oreRows = (goldOre?.rows || [])
+    .map((row) => `<tr><th scope="row">کلوخه اکسیدی طلا، عیار ${esc(Number(row.grade).toLocaleString('fa-IR'))} گرم در تن</th><td>${esc(Number(row.pricePerTon).toLocaleString('fa-IR'))}</td><td>تومان / تن</td></tr>`)
+    .join('\n')
+  const referenceRows = [
+    ['کلوخه اکسیدی مس، عیار ۰٫۵٪', '۳٬۲۳۲٬۰۰۰', 'تومان / تن'],
+    ['کلوخه اکسیدی مس، عیار ۳٪', '۲۹٬۹۵۱٬۰۰۰', 'تومان / تن'],
+    ['خاک روی، عیار ۵٪، قیمت پایه گزارش‌شده', '۱٬۶۲۹٬۰۰۰', 'تومان / تن'],
+    ['کلوخه منگنز، عیار ۲۵٪', '۱۶٬۶۸۱٬۰۰۰', 'تومان / تن'],
+  ].map(([name, value, unit]) => `<tr><th scope="row">${name}</th><td>${value}</td><td>${unit}</td></tr>`).join('\n')
+  const observedAt = goldOre?.observed_at || 'آخرین داده منتشرشده توسط منبع'
+  const description = 'صفحه مرجع قیمت فلزات و مواد معدنی دیجی‌معدن؛ شامل قیمت زنده طلا، مس، نقره، سرب، روی و منگنز و جدول قیمت مرجع خاک و کلوخه طلا، مس، روی و منگنز در ایران.'
+  const bodyHtml = `
+<article>
+  <h1>قیمت فلزات و خاک و کلوخه معدنی در ایران</h1>
+  <p>${description} قیمت‌های این صفحه با واحد، تاریخ و منبع نمایش داده می‌شوند و برای برآورد اولیه بازار کاربرد دارند.</p>
+  <h2>قیمت زنده فلزات</h2>
+  <table><thead><tr><th>فلز</th><th>قیمت</th><th>واحد</th></tr></thead><tbody>${liveRows || '<tr><td colspan="3">قیمت زنده فعلاً در دسترس نیست.</td></tr>'}</tbody></table>
+  <h2>قیمت مرجع خاک و کلوخه طلا</h2>
+  <p>جدول زیر قیمت مرجع کلوخه اکسیدی کانسنگ طلا را بر اساس عیار گرم در تن نشان می‌دهد. تاریخ مشاهده منبع: ${esc(observedAt)}.</p>
+  <table><thead><tr><th>محصول و عیار</th><th>قیمت</th><th>واحد</th></tr></thead><tbody>${oreRows || '<tr><td colspan="3">جدول قیمت مرجع طلا فعلاً در دسترس نیست.</td></tr>'}</tbody></table>
+  <h2>قیمت مرجع خاک و کلوخه مس، روی و منگنز</h2>
+  <table><thead><tr><th>محصول و عیار</th><th>قیمت مرجع</th><th>واحد</th></tr></thead><tbody>${referenceRows}</tbody></table>
+  <h2>محدودیت قیمت‌ها</h2>
+  <p>قیمت‌های اعلامی، قیمت پایه یا قیمت آگهی لزوماً قیمت قطعی معامله نیستند. عیار واقعی، آنالیز، رطوبت، ناخالصی، بازیابی، تناژ، محل بارگیری، حمل و شرایط پرداخت می‌تواند قیمت نهایی خاک و کلوخه را تغییر دهد. برای نقره و برخی مواد، اگر داده عمومی مستقل و معتبر موجود نباشد، دیجی‌معدن عدد ساختگی نمایش نمی‌دهد.</p>
+</article>`
+
+  return layout(SITE_URL, {
+    title: 'قیمت فلزات و خاک و کلوخه معدنی ایران',
+    description,
+    canonical: `${SITE_URL}/prices`,
+    bodyHtml,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: 'قیمت فلزات و خاک و کلوخه معدنی در ایران',
+      description,
+      url: `${SITE_URL}/prices`,
+      inLanguage: 'fa-IR',
+      creator: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      isAccessibleForFree: true,
+      temporalCoverage: observedAt,
+      variableMeasured: ['قیمت طلا', 'قیمت مس', 'قیمت نقره', 'قیمت سرب', 'قیمت روی', 'قیمت منگنز', 'قیمت خاک طلا', 'قیمت کلوخه مس'],
+    },
+  })
+}
+
 async function renderHome(env, SITE_URL) {
   const ads =
     (await sb(
@@ -337,9 +397,7 @@ export async function onRequest(context) {
   // ۲) پیش‌رندر فقط برای خزنده‌های بدون جاوااسکریپت
   const ua = request.headers.get('user-agent') || ''
   const isBot = BOT_PATTERN.test(ua)
-  const isGoogle = /googlebot|google-inspectiontool/i.test(ua)
-
-  if (isBot && !isGoogle && PRERENDER_PATHS.some((re) => re.test(url.pathname))) {
+  if (isBot && PRERENDER_PATHS.some((re) => re.test(url.pathname))) {
     try {
       let html = null
       const adMatch = url.pathname.match(/^\/ads\/([^/?]+)/)
@@ -349,6 +407,7 @@ export async function onRequest(context) {
       else if (articleMatch) html = await renderArticle(env, SITE_URL, articleMatch[1])
       else if (url.pathname === '/ads' || url.pathname === '/minerals')
         html = await renderAdsList(env, SITE_URL, url.searchParams)
+      else if (url.pathname === '/prices') html = await renderPrices(env, SITE_URL)
       else if (url.pathname === '/') html = await renderHome(env, SITE_URL)
 
       if (html) {

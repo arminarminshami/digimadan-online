@@ -38,7 +38,24 @@ export default function Prices() {
   const [loading, setLoading] = useState(true)
   const [oreMarket, setOreMarket] = useState(null)
 
-  useSeo({ title: 'قیمت فلزات و خاک و کلوخه معدنی', description: 'نمایش قیمت فلزات و قیمت مرجع خاک و کلوخه طلا، مس، سرب، روی و منگنز در بازار ایران.', path: '/prices' })
+  useSeo({
+    title: 'قیمت فلزات و خاک طلا در ایران',
+    description: 'قیمت لحظه‌ای طلا، مس، نقره، سرب، روی و منگنز؛ جدول قیمت مرجع خاک و کلوخه طلا، مس، روی و منگنز با عیار، واحد، تاریخ و منبع.',
+    keywords: 'قیمت خاک طلا، قیمت کلوخه طلا، قیمت خاک مس، قیمت کلوخه مس، قیمت خاک روی، قیمت منگنز، قیمت فلزات ایران',
+    path: '/prices',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: 'قیمت فلزات و خاک و کلوخه معدنی در ایران',
+      description: 'جدول قیمت فلزات و قیمت مرجع خاک و کلوخه مواد معدنی در بازار ایران.',
+      url: 'https://digimadan.com/prices',
+      inLanguage: 'fa-IR',
+      isAccessibleForFree: true,
+      creator: { '@type': 'Organization', name: 'دیجی‌معدن', url: 'https://digimadan.com' },
+      variableMeasured: ['قیمت طلا', 'قیمت مس', 'قیمت نقره', 'قیمت سرب', 'قیمت روی', 'قیمت منگنز', 'قیمت خاک طلا'],
+      dateModified: oreMarket?.fetched_at || undefined,
+    },
+  })
 
   useEffect(() => {
     let alive = true
