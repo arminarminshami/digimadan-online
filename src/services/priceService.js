@@ -23,6 +23,14 @@ export async function getPriceHistory(priceItemId, { days = 30 } = {}) {
   return data
 }
 
+// جدول قیمت مرجع بازار ایران برای کلوخه اکسیدی؛ مستقل از قیمت طلای خام است.
+export async function getGoldOreMarketPrices() {
+  const { data, error } = await supabase.functions.invoke('gold-ore-market-price', { body: {} })
+  if (error) throw error
+  if (!data?.ok || !Array.isArray(data.rows)) throw new Error(data?.error || 'قیمت مرجع خاک طلا در دسترس نیست')
+  return data
+}
+
 // ------------------------------------------------------------
 // علاقه‌مندی‌ها و هشدارهای قیمت کاربر
 // ------------------------------------------------------------

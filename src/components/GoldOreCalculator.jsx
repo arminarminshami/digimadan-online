@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import './GoldOreCalculator.css'
 
 const FA = '۰۱۲۳۴۵۶۷۸۹'
 const AR = '٠١٢٣٤٥٦٧٨٩'
 
-// ورودی‌های فارسی/عربی را به عدد تبدیل می‌کند؛ «۳٫۵»، «3,5» و «۳,۵» همگی 3.5 هستند.
 function parseNum(value) {
   if (value == null) return NaN
   let text = String(value)
@@ -21,8 +20,7 @@ function parseNum(value) {
 }
 
 const fmt = (number, digits = 0) => Number(number).toLocaleString('fa-IR', { maximumFractionDigits: digits })
-
-function toWords(number) {
+const toWords = (number) => {
   if (!Number.isFinite(number)) return ''
   const value = Math.round(Math.abs(number) / 1000) * 1000
   if (value < 1000) return `${fmt(Math.round(Math.abs(number)))} تومان`
@@ -36,113 +34,77 @@ function toWords(number) {
   return `${parts.join(' و ')} تومان`
 }
 
-const PRESETS = [1, 2, 5, 10]
+function getMarketPrice(grade, rows) {
+  if (!Number.isFinite(grade) || grade <= 0 || !rows.length) return null
+  const sorted = [...rows].sort((a, b) => Number(a.grade) - Number(b.grade))
+  const exact = sorted.find((row) => Math.abs(Number(row.grade) - grade) < 0.000001)
+  if (exact) return { price: Number(exact.pricePerTon), interpolated: false, from: exact, to: exact }
+  const lower = [...sorted].reverse().find((row) => Number(row.grade) < grade)
+  const upper = sorted.find((row) => Number(row.grade) > grade)
+  if (!lower || !upper) return null
+  const ratio = (grade - Number(lower.grade)) / (Number(upper.grade) - Number(lower.grade))
+  const price = Number(lower.pricePerTon) + ratio * (Number(upper.pricePerTon) - Number(lower.pricePerTon))
+  return { price, interpolated: true, from: lower, to: upper }
+}
 
-// فرمول استاندارد ارزش تئوریک: عیار (گرم در تن) × تناژ (تن) × قیمت هر گرم طلای ۲۴ عیار.
-// مبلغ قابل‌استخراج = ارزش تئوریک × درصد بازیابی ÷ ۱۰۰.
-export default function GoldOreCalculator({ pricePerGram, updatedAt }) {
+const DEFAULT_PRESETS = [0.5, 1, 2, 3, 4, 5, 6, 8, 10]
+
+export default function GoldOreCalculator({ marketRows = [], marketObservedAt, marketFetchedAt }) {
   const [grade, setGrade] = useState('')
   const [tons, setTons] = useState('1')
-  const [recovery, setRecovery] = useState('85')
-  const [price, setPrice] = useState('')
-  const priceTouched = useRef(false)
-
-  useEffect(() => {
-    if (!priceTouched.current && Number(pricePerGram) > 0) setPrice(String(Math.round(pricePerGram)))
-  }, [pricePerGram])
-
-  const result = useMemo(() => {
-    const gradeValue = parseNum(grade)
-    const tonsValue = parseNum(tons)
-    const recoveryValue = parseNum(recovery)
-    const priceValue = parseNum(price)
-    const validBase = gradeValue > 0 && tonsValue > 0 && priceValue > 0
-    const validRecovery = recoveryValue >= 0 && recoveryValue <= 100
-    if (!validBase) return { ok: false, gradeValue, tonsValue, recoveryValue, priceValue }
-
-    const goldGrams = gradeValue * tonsValue
-    const theoreticalValue = goldGrams * priceValue
-    const recoverableValue = validRecovery ? theoreticalValue * recoveryValue / 100 : null
-    return {
-      ok: true,
-      gradeValue,
-      tonsValue,
-      recoveryValue: validRecovery ? recoveryValue : null,
-      priceValue,
-      goldGrams,
-      theoreticalValue,
-      recoverableValue,
-    }
-  }, [grade, tons, recovery, price])
-
-  const warnHigh = result.gradeValue > 1000
-  const usingLive = Number(pricePerGram) > 0 && Math.round(parseNum(price)) === Math.round(Number(pricePerGram))
-  const displayValue = result.recoverableValue ?? result.theoreticalValue
+  const gradeValue = parseNum(grade)
+  const tonsValue = parseNum(tons)
+  const market = useMemo(() => getMarketPrice(gradeValue, marketRows), [gradeValue, marketRows])
+  const validTons = Number.isFinite(tonsValue) && tonsValue > 0
+  const total = market && validTons ? market.price * tonsValue : null
+  const hasMarketData = marketRows.length > 0
+  const minGrade = hasMarketData ? Math.min(...marketRows.map((row) => Number(row.grade))) : null
+  const maxGrade = hasMarketData ? Math.max(...marketRows.map((row) => Number(row.grade))) : null
+  const outsideRange = Number.isFinite(gradeValue) && hasMarketData && (gradeValue < minGrade || gradeValue > maxGrade)
 
   return (
-    <section className="gold-calc" id="calculator" aria-label="ماشین‌حساب ارزش کلوخه و خاک طلا">
+    <section className="gold-calc" id="calculator" aria-label="ماشین‌حساب قیمت مرجع کلوخه اکسیدی طلا">
       <header className="gold-calc__head">
-        <h2>ماشین‌حساب قیمت کلوخه و خاک طلا</h2>
-        <p>عیار را به گرم در تن وارد کنید. نتیجه بر اساس قیمت هر گرم طلای ۲۴ عیار محاسبه می‌شود.</p>
+        <h2>ماشین‌حساب قیمت کلوخه طلا</h2>
+        <p>این محاسبه از جدول قیمت مرجع بازار ایران برای <b>کلوخه اکسیدی کانسنگ طلا</b> استفاده می‌کند؛ نه از قیمت طلای خام.</p>
       </header>
 
       <div className="gold-calc__fields">
         <label className="gold-calc__field gold-calc__field--main">
           <span>عیار طلا (گرم در تن)</span>
           <input type="text" inputMode="decimal" autoComplete="off" placeholder="مثلاً ۳٫۵" value={grade} onChange={(event) => setGrade(event.target.value)} />
-          <div className="gold-calc__chips" role="group" aria-label="عیارهای پیشنهادی">
-            {PRESETS.map((value) => <button type="button" key={value} onClick={() => setGrade(String(value))}>{fmt(value)} گرم در تن</button>)}
+          <div className="gold-calc__chips" role="group" aria-label="عیارهای موجود در جدول بازار">
+            {(marketRows.length ? marketRows.map((row) => Number(row.grade)) : DEFAULT_PRESETS).map((value) => <button type="button" key={value} onClick={() => setGrade(String(value))}>{fmt(value, 1)} گرم/تن</button>)}
           </div>
         </label>
-
         <label className="gold-calc__field">
-          <span>مقدار کلوخه/خاک (تن)</span>
+          <span>مقدار کلوخه (تن)</span>
           <input type="text" inputMode="decimal" autoComplete="off" value={tons} onChange={(event) => setTons(event.target.value)} />
-        </label>
-
-        <label className="gold-calc__field">
-          <span>درصد بازیابی (٪)</span>
-          <input type="text" inputMode="decimal" autoComplete="off" value={recovery} onChange={(event) => setRecovery(event.target.value)} />
-        </label>
-
-        <label className="gold-calc__field gold-calc__field--wide">
-          <span>قیمت هر گرم طلای ۲۴ عیار (تومان) {usingLive && <em className="gold-calc__live">قیمت زنده</em>}</span>
-          <input type="text" inputMode="numeric" autoComplete="off" value={price} onChange={(event) => { priceTouched.current = true; setPrice(event.target.value) }} />
-          {pricePerGram > 0 && !usingLive && <button type="button" className="gold-calc__reset" onClick={() => { priceTouched.current = false; setPrice(String(Math.round(pricePerGram))) }}>برگرداندن به قیمت زنده ({fmt(pricePerGram)} تومان)</button>}
         </label>
       </div>
 
-      {warnHigh && <p className="gold-calc__warn">عیار وارد شده بسیار بالاست. مطمئن شوید مقدار برحسب «گرم در تن» وارد شده است، نه درصد یا گرم در کیلوگرم.</p>}
-      {result.recoveryValue == null && result.ok && <p className="gold-calc__warn">درصد بازیابی باید عددی بین صفر تا ۱۰۰ باشد؛ فعلاً فقط ارزش تئوریک نمایش داده می‌شود.</p>}
-
-      {result.ok ? (
+      {!hasMarketData && <p className="gold-calc__warn">جدول قیمت مرجع فعلاً از منبع بازار دریافت نشده است؛ برای جلوگیری از نمایش عدد ساختگی، نتیجه محاسبه نمی‌شود.</p>}
+      {outsideRange && <p className="gold-calc__warn">این عیار خارج از بازه جدول منبع است ({fmt(minGrade, 1)} تا {fmt(maxGrade, 1)} گرم در تن). برای قیمت واقعی، آنالیز و استعلام مستقیم لازم است.</p>}
+      {hasMarketData && market && validTons ? (
         <div className="gold-calc__result" aria-live="polite">
           <div className="gold-calc__main">
-            <small>{result.recoverableValue != null ? `ارزش تقریبی قابل‌استخراج با بازیابی ${fmt(result.recoveryValue, 1)}٪` : 'ارزش تئوریک قبل از بازیابی'}</small>
-            <strong>{toWords(displayValue)}</strong>
-            <span>{fmt(Math.round(displayValue))} تومان</span>
-            <span className="gold-calc__eq" dir="rtl">{fmt(result.gradeValue, 3)} گرم در تن × {fmt(result.tonsValue, 3)} تن × {fmt(result.priceValue)} تومان</span>
+            <small>قیمت مرجع بازار ایران برای هر تن کلوخه اکسیدی</small>
+            <strong>{toWords(total)}</strong>
+            <span>{fmt(Math.round(total))} تومان برای {fmt(tonsValue, 3)} تن</span>
+            <span className="gold-calc__eq" dir="rtl">{fmt(market.price)} تومان/تن × {fmt(tonsValue, 3)} تن</span>
           </div>
-
           <dl className="gold-calc__rows">
-            <div>
-              <dt>طلای موجود طبق عیار</dt>
-              <dd>{fmt(result.goldGrams, 2)} گرم{result.goldGrams >= 1000 ? ` (${fmt(result.goldGrams / 1000, 2)} کیلوگرم)` : ''}</dd>
-            </div>
-            <div className="gold-calc__raw">
-              <dt>ارزش تئوریک قبل از بازیابی</dt>
-              <dd>{toWords(result.theoreticalValue)}</dd>
-            </div>
-            {result.recoverableValue != null && <div className="gold-calc__rec"><dt>ارزش قابل‌استخراج پس از بازیابی</dt><dd>{toWords(result.recoverableValue)}</dd></div>}
+            <div><dt>قیمت مرجع هر تن</dt><dd>{toWords(market.price)}</dd></div>
+            {market.interpolated && <div className="gold-calc__raw"><dt>روش تعیین قیمت</dt><dd>برآورد بین دو عیار جدول</dd></div>}
+            <div className="gold-calc__rec"><dt>نوع ماده</dt><dd>کلوخه اکسیدی کانسنگ طلا</dd></div>
           </dl>
-
-          <Link to="/submit-ad" className="btn btn-primary gold-calc__cta">ثبت رایگان آگهی فروش کلوخه/خاک</Link>
+          <Link to="/submit-ad" className="btn btn-primary gold-calc__cta">ثبت آگهی فروش کلوخه طلا</Link>
         </div>
-      ) : <p className="gold-calc__hint">عیار طلا را وارد کنید تا نتیجه نمایش داده شود.</p>}
+      ) : <p className="gold-calc__hint">عیار و مقدار کلوخه را وارد کنید تا قیمت مرجع هر تن نمایش داده شود.</p>}
 
       <p className="gold-calc__note">
-        فرمول: <b>عیار (گرم در تن) × مقدار (تن) × قیمت هر گرم طلای ۲۴ عیار</b> = ارزش تئوریک. سپس ارزش تئوریک × بازیابی ÷ ۱۰۰ = ارزش قابل‌استخراج. این قیمت تخمینی است و هزینه فرآوری، ناخالصی، عیار واقعی، افت ذوب و توافق خریدار را شامل نمی‌شود.
-        {updatedAt ? ` قیمت طلا: ${new Date(updatedAt).toLocaleDateString('fa-IR')} ساعت ${new Date(updatedAt).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })}.` : ''}
+        این عدد <b>قیمت مرجع اعلامی بازار ایران</b> است و قیمت قطعی هر معامله نیست. قیمت نهایی خریدوفروش با توجه به اکسیدی یا سولفیدی بودن، نتیجه آنالیز، بازیابی، رطوبت، محل بارگیری، هزینه حمل، مقدار محموله و شرایط پرداخت تغییر می‌کند.
+        {marketObservedAt ? ` تاریخ جدول منبع: ${marketObservedAt}.` : ''}{marketFetchedAt ? ` دریافت از منبع: ${new Date(marketFetchedAt).toLocaleString('fa-IR')}.` : ''}
       </p>
     </section>
   )

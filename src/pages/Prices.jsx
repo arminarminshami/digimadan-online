@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts'
-import { getAllPrices, getPriceHistory } from '../services/priceService'
+import { getAllPrices, getPriceHistory, getGoldOreMarketPrices } from '../services/priceService'
 import { useSeo } from '../lib/useSeo'
 import GoldOreCalculator from '../components/GoldOreCalculator'
 import { LoadingBlock } from '../components/StatusBlocks'
@@ -36,6 +36,7 @@ export default function Prices() {
   const [items, setItems] = useState([])
   const [history, setHistory] = useState([])
   const [loading, setLoading] = useState(true)
+  const [oreMarket, setOreMarket] = useState(null)
 
   useSeo({ title: 'قیمت فلزات و ماشین‌حساب خاک طلا', description: 'نمایش قیمت تقریبی طلا، مس، نقره، سرب، روی و منگنز با واحد هر بازار و به‌روزرسانی خودکار.', path: '/prices' })
 
@@ -58,6 +59,14 @@ export default function Prices() {
     return () => { alive = false; clearInterval(timer) }
   }, [])
 
+  useEffect(() => {
+    let alive = true
+    const loadMarket = () => getGoldOreMarketPrices().then((data) => alive && setOreMarket(data)).catch(() => alive && setOreMarket(null))
+    loadMarket()
+    const timer = setInterval(loadMarket, 30 * 60e3)
+    return () => { alive = false; clearInterval(timer) }
+  }, [])
+
   useEffect(() => { if (!loading && location.hash === '#calculator') document.getElementById('calculator')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, [loading, location.hash])
 
   const gold = items.find((item) => item.key === GOLD_KEY)
@@ -71,7 +80,7 @@ export default function Prices() {
     <h1 className="section-title">قیمت فلزات و ماشین‌حساب خاک طلا</h1>
     <p className="prices-page__subtitle">قیمت‌های بازار جهانی/بازاری با واحد واقعی هر فلز؛ داده‌ها تقریبی و راهنما هستند و قیمت قطعی خریدوفروش داخلی محسوب نمی‌شوند.</p>
     <section className="metal-grid" aria-label="قیمت فلزات">{items.map((item) => <PriceCard key={item.key} item={item} isGold={item.key === GOLD_KEY} />)}</section>
-    <GoldOreCalculator pricePerGram={goldPrice} updatedAt={updated} />
+    <GoldOreCalculator pricePerGram={goldPrice} updatedAt={updated} marketRows={oreMarket?.rows || []} marketObservedAt={oreMarket?.observed_at} marketFetchedAt={oreMarket?.fetched_at} />
     {history.length > 1 && <section className="gold-chart" aria-label="نمودار قیمت طلا"><h2>روند قیمت طلای ۲۴ عیار (۳۰ روز اخیر)</h2><div dir="ltr"><ResponsiveContainer width="100%" height={240}><LineChart data={history}><CartesianGrid strokeDasharray="3 3" stroke="#E2DCCB" /><XAxis dataKey="date" tick={{ fontSize: 11 }} /><YAxis domain={chartDomain} width={56} tickFormatter={(x) => fmt(x / 1e6, 1) + 'م'} /><Tooltip formatter={(x) => [fmt(x) + ' تومان', 'قیمت']} /><Line type="monotone" dataKey="value" stroke="#C2703D" strokeWidth={2.4} dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer></div></section>}
     <p className="gold-source">منبع فلزات: TGJU. به‌روزرسانی خودکار هر ۵ دقیقه انجام می‌شود. واحدها یکسان نیستند: مس برحسب پوند، نقره برحسب انس و سرب، روی و منگنز برحسب متریک‌تن نمایش داده می‌شوند.</p>
   </div>
