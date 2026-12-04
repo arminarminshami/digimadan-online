@@ -90,72 +90,59 @@
   }
 }
 
-/* قیمت طلا و ماشین‌حساب در صفحه‌ی اصلی */
-.home-gold {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 10px;
+/* ویجت فشرده قیمت فلزات اصلی و خاک/کلوخه */
+.home-price-strip,
+.home-ore-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 1px 5px;
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
 }
 
-.home-gold__price,
-.home-gold__calc {
+.home-price-mini,
+.home-ore-mini {
   display: flex;
+  flex: 0 0 128px;
+  min-width: 0;
   flex-direction: column;
   justify-content: center;
   gap: 2px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  min-width: 0;
+  padding: 7px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  text-decoration: none;
 }
 
-.home-gold__price {
-  color: #f6f3ec;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(240, 192, 74, 0.28), transparent 55%),
-    linear-gradient(180deg, #2a2825, #1c1b19);
-}
-
-.home-gold__label {
-  font-size: 0.74rem;
-  color: #d8d2c3;
-}
-
-.home-gold__value {
-  font-size: clamp(1.1rem, 4.6vw, 1.5rem);
-  font-weight: 800;
-  color: #f0c04a;
+.home-price-mini span,
+.home-ore-mini span {
+  overflow: hidden;
+  color: var(--color-ink-soft);
+  font-size: .63rem;
+  line-height: 1.35;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.home-gold__change {
-  font-size: 0.74rem;
-  font-weight: 800;
+.home-price-mini strong,
+.home-ore-mini strong {
+  overflow: hidden;
+  font-size: .76rem;
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.home-gold__change--up {
-  color: #7fd19b;
-}
-
-.home-gold__change--down {
-  color: #f08f83;
-}
-
-.home-gold__calc {
-  color: #fff;
-  font-size: 0.92rem;
-  font-weight: 800;
-  background: linear-gradient(135deg, #de9159, #b5602d);
-  box-shadow: 0 8px 18px rgba(194, 112, 61, 0.3);
-}
-
-.home-gold__calc small {
-  font-size: 0.7rem;
-  font-weight: 600;
-  opacity: 0.92;
-}
-
-@media (max-width: 480px) {
-  .home-gold {
-    grid-template-columns: 1fr;
-  }
-}
+.home-price-mini em { font-size: .58rem; font-style: normal; font-weight: 800; }
+.home-price-mini .is-up { color: #27915e; }
+.home-price-mini .is-down { color: #c44e42; }
+.home-ore-strip { margin-top: 6px; }
+.home-ore-mini { flex-basis: 154px; border-color: #e4d7c5; background: #fffaf2; }
+.home-ore-mini--gold { border-color: #d8b55c; background: #fff8e5; }
+.home-ore-mini--warning { border-color: #e7b6a7; background: #fff8f5; }
+.home-ore-mini--muted { background: #f2f1ee; }
+.home-ore-mini small { color: #9b572e; font-size: .58rem; }
+.home-prices-compact__note { margin: 5px 2px 0; color: var(--color-ink-soft); font-size: .64rem; line-height: 1.7; }

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getAllPrices } from '../services/priceService'
+import { getAllPrices, getGoldOreMarketPrices } from '../services/priceService'
 import { getActiveBanners } from '../services/bannerService'
 import LatestAdsPager from '../components/LatestAdsPager'
 import DepthSection from '../components/DepthSection'
@@ -8,6 +8,7 @@ import GlobalSearchBar from '../components/GlobalSearchBar'
 import { EmptyBlock } from '../components/StatusBlocks'
 import { AD_CATEGORIES } from '../lib/constants'
 import { useSeo, SITE_URL, SITE_NAME } from '../lib/useSeo'
+import { ORE_MARKET_TABLES } from '../components/OreMarketTables'
 import './Home.css'
 import './HomeCompact.css'
 
@@ -54,8 +55,11 @@ function priceChangePercent(item) {
   return v?.change_percent ?? null
 }
 
+const compactPrice = (value) => Number(value).toLocaleString('fa-IR', { maximumFractionDigits: 0 })
+
 export default function Home() {
   const [prices, setPrices] = useState([])
+  const [oreMarket, setOreMarket] = useState(null)
   const [loading, setLoading] = useState(true)
   const [, setError] = useState(false)
   const [banners, setBanners] = useState([])
@@ -93,6 +97,14 @@ export default function Home() {
     return () => {
       mounted = false
     }
+  }, [])
+
+  useEffect(() => {
+    let mounted = true
+    const loadOreMarket = () => getGoldOreMarketPrices().then((data) => mounted && setOreMarket(data)).catch(() => mounted && setOreMarket(null))
+    loadOreMarket()
+    const timer = setInterval(loadOreMarket, 30 * 60e3)
+    return () => { mounted = false; clearInterval(timer) }
   }, [])
 
   // صفحه‌ی اصلی: معرفی سازمان به گوگل تا سایت به‌عنوان یک کسب‌وکار شناخته شود
@@ -193,31 +205,23 @@ export default function Home() {
 
       <div className="strata-seam" />
 
-      {/* قیمت زنده‌ی طلای ۲۴ عیار + ماشین‌حساب خاک طلا (فقط طلا؛ بقیه‌ی قیمت‌ها حذف شده) */}
+      {/* ویجت فشرده قیمت فلزات اصلی و خاک/کلوخه */}
       <DepthSection className="section home-prices-compact" depth={0.9}>
         <div className="container">
-          {(() => {
-            const gold = prices.find((p) => p.key === 'ir_gold_24k')
-            if (loading || !gold) return null
-            const change = priceChangePercent(gold)
-            return (
-              <div className="home-gold">
-                <Link to="/prices" className="home-gold__price">
-                  <span className="home-gold__label">{gold.label_fa}</span>
-                  <span className="home-gold__value">{formatPriceValue(gold)}</span>
-                  {change != null && (
-                    <span className={'home-gold__change ' + (change >= 0 ? 'home-gold__change--up' : 'home-gold__change--down')}>
-                      {change >= 0 ? '▲' : '▼'} {Math.abs(change).toLocaleString('fa-IR', { maximumFractionDigits: 2 })}٪
-                    </span>
-                  )}
-                </Link>
-                <Link to="/prices#calculator" className="home-gold__calc">
-                  ماشین‌حساب ارزش خاک طلا
-                  <small>عیار را بدهید، قیمت تقریبی را ببینید</small>
-                </Link>
-              </div>
-            )
-          })()}
+          <div className="home-prices-compact__head"><h2 className="home-prices-compact__title"><span className="home-prices-compact__dot" />قیمت‌های اصلی و خاک/کلوخه</h2><Link to="/prices" className="section-link">مشاهده همه ←</Link></div>
+          {!loading && <div className="home-price-strip" aria-label="قیمت‌های اصلی فلزات">{prices.map((item) => {
+            const value = item.price_values?.[0] || item.price_values
+            const price = Number(value?.current_value)
+            if (!price) return null
+            const change = priceChangePercent(item)
+            return <Link to="/prices" className="home-price-mini" key={item.key}><span>{item.label_fa}</span><strong>{formatPriceValue(item)}</strong>{change != null && <em className={change >= 0 ? 'is-up' : 'is-down'}>{change >= 0 ? '▲' : '▼'} {Math.abs(change).toLocaleString('fa-IR', { maximumFractionDigits: 1 })}٪</em>}</Link>
+          })}</div>}
+          <div className="home-ore-strip" aria-label="قیمت مرجع خاک و کلوخه">{ORE_MARKET_TABLES.map((table) => {
+            const row = table.key === 'gold' ? oreMarket?.rows?.[0] : table.rows?.[0]
+            const value = row ? (table.key === 'gold' ? `${compactPrice(row.pricePerTon)} تومان/تن` : typeof row[1] === 'number' ? `${compactPrice(row[1])} تومان/تن` : row[1]) : 'داده معتبر موجود نیست'
+            return <Link to="/prices#ore-market-prices" className={`home-ore-mini home-ore-mini--${table.tone || 'default'}`} key={table.key}><span>{table.title} · {table.material}</span><strong>{value}</strong><small>{table.status}</small></Link>
+          })}</div>
+          <p className="home-prices-compact__note">قیمت‌های خاک و کلوخه، مرجع یا آگهی منتشرشده‌اند و قیمت قطعی معامله نیستند.</p>
         </div>
       </DepthSection>
 
