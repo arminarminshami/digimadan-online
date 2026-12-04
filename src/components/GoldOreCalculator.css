@@ -207,6 +207,10 @@
   background: rgba(194, 112, 61, 0.1) !important;
 }
 
+.gold-calc__raw {
+  background: rgba(100, 90, 60, 0.06) !important;
+}
+
 .gold-calc__cta {
   width: 100%;
   justify-content: center;
