@@ -1,96 +1,25 @@
-.prices-page {
-  padding: 32px 20px 64px;
-  max-width: 860px;
-}
-
-.prices-page__subtitle {
-  color: var(--color-ink-soft);
-  margin-bottom: 20px;
-}
-
-.gold-price {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  padding: 22px 16px;
-  text-align: center;
-  border-radius: 22px;
-  color: #f6f3ec;
-  background:
-    radial-gradient(circle at 100% 0%, rgba(240, 192, 74, 0.28), transparent 55%),
-    radial-gradient(circle at 0% 100%, rgba(194, 112, 61, 0.3), transparent 55%),
-    linear-gradient(180deg, #2a2825, #1c1b19);
-  box-shadow: 0 12px 28px rgba(28, 27, 25, 0.22);
-}
-
-.gold-price__label {
-  font-size: 0.86rem;
-  color: #d8d2c3;
-}
-
-.gold-price__value {
-  font-size: clamp(1.8rem, 8vw, 2.6rem);
-  font-weight: 800;
-  color: #f0c04a;
-  font-variant-numeric: tabular-nums;
-}
-
-.gold-price__value small {
-  font-size: 0.5em;
-  font-weight: 700;
-  color: #cfc9ba;
-}
-
-.gold-price__change {
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  font-weight: 800;
-  background: rgba(255, 255, 255, 0.1);
-}
-
-.gold-price__change--up {
-  color: #7fd19b;
-}
-
-.gold-price__change--down {
-  color: #f08f83;
-}
-
-.gold-price__meta {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-top: 4px;
-  font-size: 0.74rem;
-  color: #bdb7a8;
-}
-
-.gold-price__warn {
-  margin: 6px 0 0;
-  font-size: 0.8rem;
-  line-height: 1.8;
-  color: #f0c04a;
-}
-
-.gold-chart {
-  margin-top: 22px;
-  padding: 18px 12px 8px;
-  background: var(--color-white);
-  border: 1px solid var(--color-border);
-  border-radius: 20px;
-}
-
-.gold-chart h2 {
-  margin: 0 6px 10px;
-  font-size: 0.95rem;
-}
-
-.gold-source {
-  margin-top: 18px;
-  font-size: 0.74rem;
-  line-height: 1.9;
-  color: var(--color-ink-soft);
-  text-align: center;
-}
+.prices-page { padding: 32px 20px 64px; max-width: 980px; }
+.prices-page__subtitle { color: var(--color-ink-soft); margin-bottom: 22px; line-height: 1.9; }
+.metal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.metal-card { min-height: 170px; padding: 18px 16px; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-white); box-shadow: 0 8px 22px rgba(40, 35, 25, .07); }
+.metal-card--gold { color: #f6f3ec; border-color: transparent; background: radial-gradient(circle at 100% 0%, rgba(240,192,74,.28), transparent 55%), linear-gradient(180deg, #2a2825, #1c1b19); }
+.metal-card__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.metal-card__top h2 { margin: 0; font-size: 1rem; }
+.metal-card__top span { color: var(--color-ink-soft); font-size: .7rem; text-align: left; }
+.metal-card--gold .metal-card__top span { color: #d8d2c3; }
+.metal-card__value { display: block; margin-top: 22px; color: var(--color-accent, #C2703D); font-size: clamp(1.35rem, 4vw, 2rem); font-variant-numeric: tabular-nums; }
+.metal-card--gold .metal-card__value { color: #f0c04a; }
+.metal-card__change { display: inline-block; margin-top: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(100, 90, 60, .1); font-size: .76rem; font-weight: 800; }
+.metal-card__change--up { color: #27915e; }
+.metal-card__change--down { color: #c44e42; }
+.metal-card--gold .metal-card__change--up { color: #7fd19b; }
+.metal-card--gold .metal-card__change--down { color: #f08f83; }
+.metal-card__meta { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; color: var(--color-ink-soft); font-size: .7rem; line-height: 1.8; }
+.metal-card--gold .metal-card__meta { color: #bdb7a8; }
+.metal-card__meta b { color: #b86b25; font-weight: 700; }
+.metal-card__empty { color: var(--color-ink-soft); font-size: .82rem; }
+.gold-chart { margin-top: 22px; padding: 18px 12px 8px; background: var(--color-white); border: 1px solid var(--color-border); border-radius: 20px; }
+.gold-chart h2 { margin: 0 6px 10px; font-size: .95rem; }
+.gold-source { margin-top: 18px; color: var(--color-ink-soft); font-size: .74rem; line-height: 1.9; text-align: center; }
+@media (max-width: 720px) { .metal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .metal-card { padding: 15px 12px; min-height: 158px; } .metal-card__top { align-items: flex-start; flex-direction: column; gap: 4px; } .metal-card__value { margin-top: 18px; } }
+@media (max-width: 390px) { .metal-grid { grid-template-columns: 1fr; } }
