@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { getSmsConfig, updateSmsConfig, getSmsLog, getSmsReport } from '../../services/smsService'
 import { getPriceProviderConfig, updatePriceProviderConfig, getAllPrices, manuallyUpdatePrice } from '../../services/priceService'
-import { getAiConfig, updateAiConfig } from '../../services/aiService'
 import { AdminPageHead, AdminCard, Toast } from '../components/AdminUI'
 import { LoadingBlock } from '../../components/StatusBlocks'
 import './AdminSettings.css'
@@ -29,7 +28,6 @@ export default function AdminSettings() {
   const [statusRecIds, setStatusRecIds] = useState('')
   const [priceConfig, setPriceConfig] = useState(null)
   const [prices, setPrices] = useState([])
-  const [aiConfig, setAiConfig] = useState(null)
   const [iranianEdits, setIranianEdits] = useState({})
 
   async function loadAll() {
@@ -40,13 +38,11 @@ export default function AdminSettings() {
         getSmsLog({ limit: 10 }),
         getPriceProviderConfig(),
         getAllPrices(),
-        getAiConfig(),
       ])
       setSms(smsData)
       setSmsLog(logData)
       setPriceConfig(priceConfigData)
       setPrices(pricesData)
-      setAiConfig(aiData)
     } finally {
       setLoading(false)
     }
@@ -129,25 +125,6 @@ export default function AdminSettings() {
       })
       setPriceConfig(updated)
       setToast({ type: 'success', message: 'تنظیمات قیمت ذخیره شد.' })
-    } catch {
-      setToast({ type: 'error', message: 'ذخیره با خطا مواجه شد.' })
-    } finally {
-      setSaving(false)
-    }
-  }
-
-  async function handleSaveAi(e) {
-    e.preventDefault()
-    setSaving(true)
-    try {
-      const updated = await updateAiConfig({
-        provider_name: aiConfig.provider_name,
-        api_key: aiConfig.api_key,
-        model_name: aiConfig.model_name,
-        is_enabled: aiConfig.is_enabled,
-      })
-      setAiConfig(updated)
-      setToast({ type: 'success', message: 'تنظیمات هوش‌مصنوعی ذخیره شد.' })
     } catch {
       setToast({ type: 'error', message: 'ذخیره با خطا مواجه شد.' })
     } finally {
@@ -407,46 +384,7 @@ export default function AdminSettings() {
           </div>
         </ConfigSection>
 
-        <ConfigSection
-          title="دستیار هوش مصنوعی"
-          description="بعد از تهیه‌ی کلید API یک مدل زبانی، آن را اینجا وارد کنید تا دستیار فعال شود."
-        >
-          <form onSubmit={handleSaveAi} className="admin-settings__form">
-            <label className="admin-field">
-              <span>نام سرویس‌دهنده</span>
-              <input
-                value={aiConfig.provider_name || ''}
-                onChange={(e) => setAiConfig({ ...aiConfig, provider_name: e.target.value })}
-                placeholder="anthropic"
-              />
-            </label>
-            <label className="admin-field">
-              <span>کلید API</span>
-              <input
-                value={aiConfig.api_key || ''}
-                onChange={(e) => setAiConfig({ ...aiConfig, api_key: e.target.value })}
-                placeholder="کلید واقعی API"
-              />
-            </label>
-            <label className="admin-field">
-              <span>نام مدل</span>
-              <input
-                value={aiConfig.model_name || ''}
-                onChange={(e) => setAiConfig({ ...aiConfig, model_name: e.target.value })}
-                placeholder="مثلا claude-sonnet-4-6"
-              />
-            </label>
-            <label className="admin-settings__toggle">
-              <input
-                type="checkbox"
-                checked={aiConfig.is_enabled}
-                onChange={(e) => setAiConfig({ ...aiConfig, is_enabled: e.target.checked })}
-              />
-              <span>دستیار هوش مصنوعی فعال باشد</span>
-            </label>
-            <button type="submit" className="btn btn-primary" disabled={saving}>ذخیره تنظیمات هوش‌مصنوعی</button>
-          </form>
-        </ConfigSection>
+
       </div>
 
       <Toast message={toast?.message} type={toast?.type} onClose={() => setToast(null)} />
