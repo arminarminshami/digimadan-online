@@ -44,7 +44,7 @@ export default function LatestAdsPager() {
     // همان فیلتر لیست آگهی‌ها: فقط آگهی‌های منتشرشده، مرتب از جدید به قدیم
     supabase
       .from('ads')
-      .select('*', { count: 'exact' })
+      .select('id,title,images,category,province,base_price,status,ad_type', { count: 'planned' })
       .in('status', ['published', 'live'])
       .eq('is_archived', false)
       .order('ranked_at', { ascending: false })

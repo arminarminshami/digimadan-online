@@ -142,6 +142,8 @@ export default function Home() {
               key={b.id}
               src={b.image_url}
               alt="دیجی‌معدن"
+              loading={i === bannerIndex ? 'eager' : 'lazy'}
+              decoding="async"
               className={'hero-banner__img' + (i === bannerIndex ? ' hero-banner__img--active' : '')}
             />
           ))

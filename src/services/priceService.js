@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabaseClient'
 export async function getAllPrices() {
   const { data, error } = await supabase
     .from('price_items')
-    .select('*, price_values(*)')
+    .select('id,key,label_fa,unit,sort_order,price_values(current_value,previous_value,change_percent,updated_at)')
     .eq('is_active', true)
     .order('sort_order', { ascending: true })
   if (error) throw error
