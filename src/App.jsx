@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AuthProvider } from './admin/AuthContext'
 import ProtectedRoute from './admin/ProtectedRoute'
@@ -6,48 +6,48 @@ import AdminLayout from './admin/AdminLayout'
 import PublicLayout from './components/PublicLayout'
 
 import { HomeEntry, DashboardEntry, ServicesEntry, PostAdEntry } from './app/entries'
-import Ads from './pages/Ads'
-import AdDetail from './pages/AdDetail'
-import Minerals from './pages/Minerals'
-import Auctions from './pages/Auctions'
-import AuctionDetail from './pages/AuctionDetail'
-import AuctionParticipate from './pages/AuctionParticipate'
-import SearchResults from './pages/SearchResults'
-import SubmitAd from './pages/SubmitAd'
-import Prices from './pages/Prices'
-import News from './pages/News'
-import Articles from './pages/Articles'
-import ArticleDetail from './pages/ArticleDetail'
-import ContentPage from './pages/ContentPage'
+const Ads = lazy(() => import('./pages/Ads'))
+const AdDetail = lazy(() => import('./pages/AdDetail'))
+const Minerals = lazy(() => import('./pages/Minerals'))
+const Auctions = lazy(() => import('./pages/Auctions'))
+const AuctionDetail = lazy(() => import('./pages/AuctionDetail'))
+const AuctionParticipate = lazy(() => import('./pages/AuctionParticipate'))
+const SearchResults = lazy(() => import('./pages/SearchResults'))
+const SubmitAd = lazy(() => import('./pages/SubmitAd'))
+const Prices = lazy(() => import('./pages/Prices'))
+const News = lazy(() => import('./pages/News'))
+const Articles = lazy(() => import('./pages/Articles'))
+const ArticleDetail = lazy(() => import('./pages/ArticleDetail'))
+const ContentPage = lazy(() => import('./pages/ContentPage'))
 import AboutContent from './lib/AboutContent'
-import Contact from './pages/Contact'
-import Login from './pages/Login'
-import NotFound from './pages/NotFound'
-import Links from './pages/Links'
-import LabEquipment from './pages/LabEquipment'
+const Contact = lazy(() => import('./pages/Contact'))
+const Login = lazy(() => import('./pages/Login'))
+const NotFound = lazy(() => import('./pages/NotFound'))
+const Links = lazy(() => import('./pages/Links'))
+const LabEquipment = lazy(() => import('./pages/LabEquipment'))
 
-import AdminLogin from './admin/pages/AdminLogin'
-import AdminDashboard from './admin/pages/AdminDashboard'
+const AdminLogin = lazy(() => import('./admin/pages/AdminLogin'))
+const AdminDashboard = lazy(() => import('./admin/pages/AdminDashboard'))
 import { AdminHomeEntry } from './admin/app/entries'
-import AdminAdsList from './admin/pages/AdminAdsList'
-import AdminAdForm from './admin/pages/AdminAdForm'
-import AdminUsersList from './admin/pages/AdminUsersList'
-import AdminUserForm from './admin/pages/AdminUserForm'
-import AdminBanners from './admin/pages/AdminBanners'
-import AdminSettings from './admin/pages/AdminSettings'
-import AdminSmsLog from './admin/pages/AdminSmsLog'
-import AdminBulkSms from './admin/pages/AdminBulkSms'
-import AdminAuctionsList from './admin/pages/AdminAuctionsList'
-import AdminAuctionForm from './admin/pages/AdminAuctionForm'
-import AdminAuctionParticipants from './admin/pages/AdminAuctionParticipants'
-import AdminSmsPatterns from './admin/pages/AdminSmsPatterns'
-import AdminPrices from './admin/pages/AdminPrices'
-import AdminInstagram from './admin/pages/AdminInstagram'
-import AdminWallets from './admin/pages/AdminWallets'
-import AdminContent from './admin/pages/AdminContent'
-import AdminPagesList from './admin/pages/AdminPagesList'
-import AdminPageForm from './admin/pages/AdminPageForm'
-import AdminLabEquipment from './admin/pages/AdminLabEquipment'
+const AdminAdsList = lazy(() => import('./admin/pages/AdminAdsList'))
+const AdminAdForm = lazy(() => import('./admin/pages/AdminAdForm'))
+const AdminUsersList = lazy(() => import('./admin/pages/AdminUsersList'))
+const AdminUserForm = lazy(() => import('./admin/pages/AdminUserForm'))
+const AdminBanners = lazy(() => import('./admin/pages/AdminBanners'))
+const AdminSettings = lazy(() => import('./admin/pages/AdminSettings'))
+const AdminSmsLog = lazy(() => import('./admin/pages/AdminSmsLog'))
+const AdminBulkSms = lazy(() => import('./admin/pages/AdminBulkSms'))
+const AdminAuctionsList = lazy(() => import('./admin/pages/AdminAuctionsList'))
+const AdminAuctionForm = lazy(() => import('./admin/pages/AdminAuctionForm'))
+const AdminAuctionParticipants = lazy(() => import('./admin/pages/AdminAuctionParticipants'))
+const AdminSmsPatterns = lazy(() => import('./admin/pages/AdminSmsPatterns'))
+const AdminPrices = lazy(() => import('./admin/pages/AdminPrices'))
+const AdminInstagram = lazy(() => import('./admin/pages/AdminInstagram'))
+const AdminWallets = lazy(() => import('./admin/pages/AdminWallets'))
+const AdminContent = lazy(() => import('./admin/pages/AdminContent'))
+const AdminPagesList = lazy(() => import('./admin/pages/AdminPagesList'))
+const AdminPageForm = lazy(() => import('./admin/pages/AdminPageForm'))
+const AdminLabEquipment = lazy(() => import('./admin/pages/AdminLabEquipment'))
 
 // Old /messages links (e.g. from before the chat moved into the user panel) now
 // redirect into the dashboard's "پیام‌ها و گفتگو" tab, keeping the thread id if present.
@@ -81,6 +81,7 @@ export default function App() {
   return (
     <AuthProvider>
       <ScrollToTop />
+      <Suspense fallback={<div className="route-loading" role="status">در حال بارگذاری صفحه…</div>}>
       <Routes>
         {/* Public site */}
         <Route path="/" element={<PublicLayout><HomeEntry /></PublicLayout>} />
@@ -151,6 +152,7 @@ export default function App() {
 
         <Route path="*" element={<PublicLayout><NotFound /></PublicLayout>} />
       </Routes>
+      </Suspense>
     </AuthProvider>
   )
 }
