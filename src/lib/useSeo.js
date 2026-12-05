@@ -76,7 +76,7 @@ export function useSeo({ title, description, image, path, jsonLd, keywords, noIn
     setJsonLd(jsonLd)
 
     return () => setJsonLd(null)
-  }, [title, description, image, path, keywords, noIndex, JSON.stringify(jsonLd)])
+  }, [title, description, image, path, keywords, noIndex, jsonLd])
 }
 
 // ---------------- سازنده‌های داده‌ی ساختاریافته (Schema.org) ----------------

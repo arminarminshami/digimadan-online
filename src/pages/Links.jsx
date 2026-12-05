@@ -58,7 +58,7 @@ export default function Links() {
       <main className="lk-main">
         {showProfile ? (
           <section className="lk-profile">
-            <a className="lk-back" href="#">بازگشت به لینک‌ها</a>
+            <a className="lk-back" href="/links">بازگشت به لینک‌ها</a>
             <div className="lk-card">
               <div className="lk-avatar" style={PROFILE.photo ? { backgroundImage: `url("${PROFILE.photo}")` } : undefined} />
               <h2>{PROFILE.name}</h2>

@@ -188,13 +188,23 @@ ${facts.map(([k, v]) => `    <dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('\n')}
 }
 
 async function renderAdsList(env, SITE_URL, searchParams) {
+  const category = searchParams.get('category') || ''
   const mineralType = searchParams.get('mineralType')
+  const machineType = searchParams.get('machineType')
+  const isMineralsPage = searchParams.get('page') === 'minerals'
   let query =
     'ads?select=id,title,province,mineral_type,base_price,ad_type&status=in.(published,live)&is_archived=eq.false&order=created_at.desc&limit=100'
+  if (category) query += `&category=eq.${encodeURIComponent(category)}`
   if (mineralType) query += `&mineral_type=eq.${encodeURIComponent(mineralType)}`
-
+  if (machineType) query += `&machine_type=eq.${encodeURIComponent(machineType)}`
   const ads = (await sb(env, query)) || []
-  const pageTitle = mineralType ? `آگهی‌های ${mineralType}` : 'تمام آگهی‌های معدن و مواد معدنی'
+  const pageTitle = mineralType
+    ? `آگهی‌های ${mineralType}`
+    : machineType
+    ? `آگهی‌های ${machineType}`
+    : isMineralsPage || category === 'mineral_materials'
+    ? 'آگهی‌های مواد معدنی'
+    : 'تمام آگهی‌های معدن و مواد معدنی'
 
   const bodyHtml = `
 <h1>${esc(pageTitle)}</h1>
@@ -218,6 +228,10 @@ ${ads
       : 'فهرست آگهی‌های خرید و فروش مواد معدنی، معادن و ماشین‌آلات معدنی در سراسر ایران.',
     canonical: mineralType
       ? `${SITE_URL}/ads?mineralType=${encodeURIComponent(mineralType)}`
+      : machineType
+      ? `${SITE_URL}/minerals?machineType=${encodeURIComponent(machineType)}`
+      : category
+      ? `${SITE_URL}/minerals?category=${encodeURIComponent(category)}`
       : `${SITE_URL}/ads`,
     bodyHtml,
     jsonLd: ads.length
@@ -405,8 +419,12 @@ export async function onRequest(context) {
 
       if (adMatch) html = await renderAd(env, SITE_URL, adMatch[1])
       else if (articleMatch) html = await renderArticle(env, SITE_URL, articleMatch[1])
-      else if (url.pathname === '/ads' || url.pathname === '/minerals')
-        html = await renderAdsList(env, SITE_URL, url.searchParams)
+      else if (url.pathname === '/ads' || url.pathname === '/minerals') {
+        const params = new URLSearchParams(url.searchParams)
+        if (url.pathname === '/minerals' && !params.has('category')) params.set('category', 'mineral_materials')
+        if (url.pathname === '/minerals') params.set('page', 'minerals')
+        html = await renderAdsList(env, SITE_URL, params)
+      }
       else if (url.pathname === '/prices') html = await renderPrices(env, SITE_URL)
       else if (url.pathname === '/') html = await renderHome(env, SITE_URL)
 

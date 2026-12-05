@@ -59,7 +59,7 @@ export default function AdminPrices() {
     }
   }
 
-  // فراخوانی دستی تابع به‌روزرسانی قیمت‌ها (معمولا خودکار هر ۵ دقیقه اجرا می‌شود)
+  // فراخوانی دستی تابع کامل همگام‌سازی قیمت‌ها از BrsApi
   async function handleRefreshPrices() {
     setRefreshing(true)
     try {
