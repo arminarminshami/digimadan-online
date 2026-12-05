@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import './ImageUploader.css'
 
-export default function ImageUploader({ images, onUpload, onRemove, uploading, multiple = true }) {
+export default function ImageUploader({ images, onUpload, onRemove, uploading, uploadProgress = null, multiple = true }) {
   const [dragOver, setDragOver] = useState(false)
   const inputId = useId()
 
@@ -43,9 +43,18 @@ export default function ImageUploader({ images, onUpload, onRemove, uploading, m
             <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
           </svg>
           <span>{uploading ? 'در حال آپلود تصویر...' : 'برای آپلود تصویر کلیک کنید یا بکشید و رها کنید'}</span>
-          <span className="image-uploader__hint">فرمت JPG یا PNG</span>
+          <span className="image-uploader__hint">هر کیفیتی قابل قبول است؛ فرمت‌های تصویری مجاز هستند.</span>
         </label>
       </div>
+
+      {uploading && uploadProgress !== null && (
+        <div className="image-uploader__progress" role="status" aria-live="polite">
+          <div className="image-uploader__progress-track">
+            <div className="image-uploader__progress-bar" style={{ width: `${uploadProgress}%` }} />
+          </div>
+          <span>{uploadProgress}%</span>
+        </div>
+      )}
 
       {images.length > 0 && (
         <div className="image-uploader__grid">

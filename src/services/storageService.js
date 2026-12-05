@@ -18,55 +18,47 @@ function randomFileName(file) {
   return `${Date.now()}-${rand}.${ext}`
 }
 
-/**
- * عکس‌های بزرگ گوشی (معمولاً ۴ تا ۱۲ مگابایت) قبل از آپلود کوچک می‌شوند:
- * آپلود سریع‌تر و کم‌خطاتر روی اینترنت موبایل، و سایت هم سبک‌تر لود می‌شود.
- * اگر هر مشکلی پیش بیاید، همان فایل اصلی آپلود می‌شود.
- */
-async function shrinkImage(file, maxSide = 2200, quality = 0.86) {
-  try {
-    if (!file.type || !/^image\/(jpeg|png|webp)$/.test(file.type)) return file
-    if (file.size < 1.2 * 1024 * 1024) return file
-    const bitmap = await createImageBitmap(file)
-    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height))
-    const w = Math.round(bitmap.width * scale)
-    const h = Math.round(bitmap.height * scale)
-    const canvas = document.createElement('canvas')
-    canvas.width = w
-    canvas.height = h
-    const ctx = canvas.getContext('2d')
-    ctx.fillStyle = '#ffffff'
-    ctx.fillRect(0, 0, w, h)
-    ctx.drawImage(bitmap, 0, 0, w, h)
-    const blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality))
-    if (!blob || blob.size >= file.size) return file
-    const name = file.name.replace(/\.[^.]+$/, '') + '.jpg'
-    return new File([blob], name, { type: 'image/jpeg' })
-  } catch {
-    return file
-  }
-}
-
-async function uploadToBucket(bucket, originalFile) {
-  const file = await shrinkImage(originalFile)
+async function uploadToBucket(bucket, file, onProgress) {
   const fileName = randomFileName(file)
-  const { error } = await supabase.storage.from(bucket).upload(fileName, file, {
-    cacheControl: '3600',
-    upsert: false,
-    contentType: file.type || undefined,
+  const { data: sessionData } = await supabase.auth.getSession()
+  const accessToken = sessionData?.session?.access_token || import.meta.env.VITE_SUPABASE_ANON_KEY
+  const uploadUrl = `${import.meta.env.VITE_SUPABASE_URL}/storage/v1/object/${bucket}/${encodeURIComponent(fileName)}`
+
+  await new Promise((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open('POST', uploadUrl)
+    xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`)
+    xhr.setRequestHeader('apikey', import.meta.env.VITE_SUPABASE_ANON_KEY)
+    xhr.setRequestHeader('x-upsert', 'false')
+    xhr.setRequestHeader('cache-control', '3600')
+    xhr.setRequestHeader('content-type', file.type || 'application/octet-stream')
+    xhr.upload.onprogress = (event) => {
+      if (event.lengthComputable) onProgress?.(Math.round((event.loaded / event.total) * 100))
+    }
+    xhr.onerror = () => reject(new Error('خطا در ارتباط با فضای ذخیره‌سازی'))
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) resolve()
+      else reject(new Error(xhr.responseText || `Storage upload failed (${xhr.status})`))
+    }
+    xhr.send(file)
   })
-  if (error) throw error
 
   const { data: publicUrlData } = supabase.storage.from(bucket).getPublicUrl(fileName)
   return { path: fileName, url: publicUrlData.publicUrl }
 }
 
-export async function uploadAdImage(file) {
-  return uploadToBucket(ADS_BUCKET, file)
+export async function uploadAdImage(file, onProgress) {
+  return uploadToBucket(ADS_BUCKET, file, onProgress)
 }
 
-export async function uploadMultipleAdImages(files) {
-  const uploads = await Promise.all(Array.from(files).map((f) => uploadAdImage(f)))
+export async function uploadMultipleAdImages(files, onProgress) {
+  const list = Array.from(files)
+  const uploads = []
+  for (let i = 0; i < list.length; i += 1) {
+    uploads.push(await uploadAdImage(list[i], (fileProgress) => {
+      onProgress?.(Math.round(((i + fileProgress / 100) / list.length) * 100))
+    }))
+  }
   return uploads
 }
 
@@ -88,8 +80,8 @@ export async function deleteAdImage(path) {
 }
 
 // آپلود فایل آنالیز (PDF یا عکس) در مرحله‌ی اول فرم ثبت آگهی
-export async function uploadAdAnalysisFile(file) {
-  return uploadToBucket(AD_ANALYSIS_BUCKET, file)
+export async function uploadAdAnalysisFile(file, onProgress) {
+  return uploadToBucket(AD_ANALYSIS_BUCKET, file, onProgress)
 }
 
 

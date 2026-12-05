@@ -230,6 +230,31 @@
   line-height: 1;
 }
 
+.analysis-uploader__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 100%;
+  color: var(--color-copper);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.analysis-uploader__progress-track {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eadfd5;
+}
+
+.analysis-uploader__progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-copper), #e6a36e);
+  transition: width 0.15s ease;
+}
+
 /* ---- بنر رد شدن آگهی ---- */
 .rejection-banner {
   background: #fdecea;

@@ -84,6 +84,7 @@ export default function SearchableSelect({
 
   function pick(v) {
     onChange?.(v)
+    setQuery('')
     setOpen(false)
   }
 
@@ -125,7 +126,7 @@ export default function SearchableSelect({
             />
           </div>
 
-          <div className="ss__list" role="listbox">
+          <div className="ss__list" role="listbox" onMouseDown={(e) => e.stopPropagation()}>
             <button type="button" className="ss__option ss__option--clear" onClick={() => pick('')}>
               {placeholder}
             </button>
@@ -140,7 +141,10 @@ export default function SearchableSelect({
                     type="button"
                     key={it.value}
                     className={'ss__option' + (it.value === value ? ' ss__option--active' : '')}
-                    onClick={() => pick(it.value)}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      pick(it.value)
+                    }}
                     role="option"
                     aria-selected={it.value === value}
                   >
@@ -154,7 +158,10 @@ export default function SearchableSelect({
               <button
                 type="button"
                 className={'ss__option' + (extraOption.value === value ? ' ss__option--active' : '')}
-                onClick={() => pick(extraOption.value)}
+                onClick={(e) => {
+                  e.stopPropagation()
+                  pick(extraOption.value)
+                }}
               >
                 {extraOption.label}
               </button>

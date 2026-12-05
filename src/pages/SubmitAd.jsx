@@ -79,10 +79,13 @@ export default function SubmitAd() {
   const [form, setForm] = useState(EMPTY_FORM)
   const [images, setImages] = useState([])
   const [uploading, setUploading] = useState(false)
+  const [uploadProgress, setUploadProgress] = useState(0)
   const [mineDocuments, setMineDocuments] = useState([])
   const [uploadingDocs, setUploadingDocs] = useState(false)
+  const [uploadingDocsProgress, setUploadingDocsProgress] = useState(0)
   const [analysisFile, setAnalysisFile] = useState(null) // { url, path, name }
   const [uploadingAnalysis, setUploadingAnalysis] = useState(false)
+  const [analysisUploadProgress, setAnalysisUploadProgress] = useState(0)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState(null)
   const [stepError, setStepError] = useState(null)
@@ -203,8 +206,9 @@ export default function SubmitAd() {
 
   async function handleUpload(fileList) {
     setUploading(true)
+    setUploadProgress(0)
     try {
-      const uploaded = await uploadMultipleAdImages(fileList)
+      const uploaded = await uploadMultipleAdImages(fileList, setUploadProgress)
       setImages((prev) => [...prev, ...uploaded].slice(0, 5))
     } catch {
       setError('آپلود تصویر با خطا مواجه شد.')
@@ -221,8 +225,9 @@ export default function SubmitAd() {
 
   async function handleUploadDocs(fileList) {
     setUploadingDocs(true)
+    setUploadingDocsProgress(0)
     try {
-      const uploaded = await uploadMultipleAdImages(fileList)
+      const uploaded = await uploadMultipleAdImages(fileList, setUploadingDocsProgress)
       setMineDocuments((prev) => [...prev, ...uploaded].slice(0, 5))
     } catch {
       setError('آپلود عکس مدارک با خطا مواجه شد.')
@@ -241,9 +246,10 @@ export default function SubmitAd() {
     const file = e.target.files?.[0]
     if (!file) return
     setUploadingAnalysis(true)
+    setAnalysisUploadProgress(0)
     setError(null)
     try {
-      const uploaded = await uploadAdAnalysisFile(file)
+      const uploaded = await uploadAdAnalysisFile(file, setAnalysisUploadProgress)
       setAnalysisFile({ ...uploaded, name: file.name })
     } catch {
       setError('آپلود فایل آنالیز با خطا مواجه شد.')
@@ -717,7 +723,7 @@ export default function SubmitAd() {
 
           <div className="admin-field">
             <span>{isMine ? 'عکس‌های معدن (حداکثر ۵ عکس)' : 'تصاویر (حداکثر ۵ عکس)'}</span>
-            <ImageUploader images={images} onUpload={handleUpload} onRemove={handleRemoveImage} uploading={uploading} />
+            <ImageUploader images={images} onUpload={handleUpload} onRemove={handleRemoveImage} uploading={uploading} uploadProgress={uploadProgress} />
           </div>
 
           {isMine && (
@@ -728,6 +734,7 @@ export default function SubmitAd() {
                 onUpload={handleUploadDocs}
                 onRemove={handleRemoveDoc}
                 uploading={uploadingDocs}
+                uploadProgress={uploadingDocsProgress}
               />
             </div>
           )}
@@ -744,13 +751,19 @@ export default function SubmitAd() {
                   disabled={uploadingAnalysis}
                 />
                 <label htmlFor="analysis-file-input" className="btn btn-outline btn-sm">
-                  {uploadingAnalysis ? 'در حال آپلود...' : analysisFile ? 'جایگزینی فایل آنالیز' : 'انتخاب فایل آنالیز'}
+                  {uploadingAnalysis ? `در حال آپلود... ${analysisUploadProgress}%` : analysisFile ? 'جایگزینی فایل آنالیز' : 'انتخاب فایل آنالیز'}
                 </label>
                 {analysisFile && (
                   <span className="analysis-uploader__file">
                     📎 {analysisFile.name}
                     <button type="button" onClick={handleRemoveAnalysisFile} aria-label="حذف فایل آنالیز">×</button>
                   </span>
+                )}
+                {uploadingAnalysis && (
+                  <div className="analysis-uploader__progress" role="status" aria-live="polite">
+                    <div className="analysis-uploader__progress-track"><div className="analysis-uploader__progress-bar" style={{ width: `${analysisUploadProgress}%` }} /></div>
+                    <span>{analysisUploadProgress}%</span>
+                  </div>
                 )}
               </div>
             </div>

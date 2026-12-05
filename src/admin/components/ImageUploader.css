@@ -33,6 +33,31 @@
   color: #8B8678;
 }
 
+.image-uploader__progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  color: var(--color-copper);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.image-uploader__progress-track {
+  flex: 1;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eadfd5;
+}
+
+.image-uploader__progress-bar {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--color-copper), #e6a36e);
+  transition: width 0.15s ease;
+}
+
 .image-uploader__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));

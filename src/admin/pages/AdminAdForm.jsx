@@ -65,8 +65,11 @@ export default function AdminAdForm() {
   const [loading, setLoading] = useState(isEdit)
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
+  const [uploadProgress, setUploadProgress] = useState(0)
   const [uploadingDocs, setUploadingDocs] = useState(false)
+  const [uploadingDocsProgress, setUploadingDocsProgress] = useState(0)
   const [uploadingAnalysis, setUploadingAnalysis] = useState(false)
+  const [analysisUploadProgress, setAnalysisUploadProgress] = useState(0)
   const [error, setError] = useState(null)
   const [toast, setToast] = useState(null)
 
@@ -127,8 +130,9 @@ export default function AdminAdForm() {
 
   async function handleUpload(fileList) {
     setUploading(true)
+    setUploadProgress(0)
     try {
-      const uploaded = await uploadMultipleAdImages(fileList)
+      const uploaded = await uploadMultipleAdImages(fileList, setUploadProgress)
       setImages((prev) => [...prev, ...uploaded])
     } catch (err) {
       setToast({ type: 'error', message: 'آپلود تصویر با خطا مواجه شد.' })
@@ -147,8 +151,9 @@ export default function AdminAdForm() {
 
   async function handleUploadDocs(fileList) {
     setUploadingDocs(true)
+    setUploadingDocsProgress(0)
     try {
-      const uploaded = await uploadMultipleAdImages(fileList)
+      const uploaded = await uploadMultipleAdImages(fileList, setUploadingDocsProgress)
       setMineDocuments((prev) => [...prev, ...uploaded])
     } catch {
       setToast({ type: 'error', message: 'آپلود عکس مدارک با خطا مواجه شد.' })
@@ -167,8 +172,9 @@ export default function AdminAdForm() {
     const file = e.target.files?.[0]
     if (!file) return
     setUploadingAnalysis(true)
+    setAnalysisUploadProgress(0)
     try {
-      const uploaded = await uploadAdAnalysisFile(file)
+      const uploaded = await uploadAdAnalysisFile(file, setAnalysisUploadProgress)
       setAnalysisFile({ ...uploaded, name: file.name })
     } catch {
       setToast({ type: 'error', message: 'آپلود فایل آنالیز با خطا مواجه شد.' })
@@ -539,6 +545,7 @@ export default function AdminAdForm() {
             onUpload={handleUpload}
             onRemove={handleRemoveImage}
             uploading={uploading}
+            uploadProgress={uploadProgress}
           />
         </div>
 
@@ -550,6 +557,7 @@ export default function AdminAdForm() {
               onUpload={handleUploadDocs}
               onRemove={handleRemoveDoc}
               uploading={uploadingDocs}
+              uploadProgress={uploadingDocsProgress}
             />
           </div>
         )}
@@ -566,13 +574,19 @@ export default function AdminAdForm() {
                 disabled={uploadingAnalysis}
               />
               <label htmlFor="admin-analysis-file-input" className="btn btn-outline btn-sm">
-                {uploadingAnalysis ? 'در حال آپلود...' : analysisFile ? 'جایگزینی فایل آنالیز' : 'انتخاب فایل آنالیز'}
+                  {uploadingAnalysis ? `در حال آپلود... ${analysisUploadProgress}%` : analysisFile ? 'جایگزینی فایل آنالیز' : 'انتخاب فایل آنالیز'}
               </label>
               {analysisFile && (
                 <span className="analysis-uploader__file">
                   📎 {analysisFile.name}
                   <button type="button" onClick={() => setAnalysisFile(null)} aria-label="حذف فایل آنالیز">×</button>
                 </span>
+              )}
+              {uploadingAnalysis && (
+                <div className="analysis-uploader__progress" role="status" aria-live="polite">
+                  <div className="analysis-uploader__progress-track"><div className="analysis-uploader__progress-bar" style={{ width: `${analysisUploadProgress}%` }} /></div>
+                  <span>{analysisUploadProgress}%</span>
+                </div>
               )}
             </div>
           </div>
