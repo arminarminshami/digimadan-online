@@ -80,11 +80,87 @@
 }
 
 .price-ticker--board .price-ticker__change--up {
-  color: #d2f99b;
+  color: #ff665c;
 }
 
 .price-ticker--board .price-ticker__change--down {
-  color: #ff9b85;
+  color: #8ee66e;
+}
+
+.price-ticker__fixed {
+  display: block;
+  padding: 0 10px 10px;
+  background: #0b160f;
+}
+
+.price-ticker__fixed-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.35fr) minmax(82px, 0.9fr);
+  align-items: center;
+  min-height: 38px;
+  border-bottom: 1px solid rgba(168, 223, 114, 0.16);
+  color: #d9e5d1;
+  direction: rtl;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.price-ticker__fixed-row > span {
+  min-width: 0;
+  padding: 0 7px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.price-ticker__fixed-row > span + span {
+  border-inline-start: 1px solid rgba(168, 223, 114, 0.16);
+}
+
+.price-ticker__fixed-row--head {
+  min-height: 32px;
+  color: #a9bd9a;
+  background: rgba(168, 223, 114, 0.08);
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+.price-ticker__fixed-name {
+  color: #f0f5ea;
+}
+
+.price-ticker__fixed-price {
+  color: #b7e984;
+  text-shadow: 0 0 7px rgba(183, 233, 132, 0.35);
+}
+
+.price-ticker__fixed-price small {
+  color: #8fa18a;
+  font-size: 0.58rem;
+}
+
+.price-ticker__fixed-change {
+  font-weight: 900;
+}
+
+.price-ticker__fixed-change.is-up {
+  color: #ff665c;
+  text-shadow: 0 0 7px rgba(255, 102, 92, 0.35);
+}
+
+.price-ticker__fixed-change.is-down {
+  color: #8ee66e;
+  text-shadow: 0 0 7px rgba(142, 230, 110, 0.35);
+}
+
+@media (max-width: 360px) {
+  .price-ticker__fixed-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(72px, 0.85fr);
+    font-size: 0.69rem;
+  }
+  .price-ticker__fixed-row > span { padding-inline: 4px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

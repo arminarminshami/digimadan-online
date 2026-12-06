@@ -23,26 +23,49 @@ export default function PriceTicker({ variant = 'default' }) {
   if (!items.length) return null
   const renderItems = [...items, ...items]
 
+  const renderPriceItem = (item, index) => {
+    const value = item.price_values?.[0] || item.price_values || {}
+    const price = Number(value.current_value)
+    if (!price) return null
+    const change = value.change_percent == null ? null : Number(value.change_percent)
+    return (
+      <span className="price-ticker__item" key={`${item.key}-${index}`}>
+        <span className="price-ticker__label">{item.label_fa}</span>
+        <span className="price-ticker__value">{formatPrice(price)}</span>
+        <span className="price-ticker__unit">{item.unit}</span>
+        {change != null && <span className={`price-ticker__change ${change >= 0 ? 'price-ticker__change--up' : 'price-ticker__change--down'}`}>
+          {change >= 0 ? '▲' : '▼'} {formatPrice(Math.abs(change))}٪
+        </span>}
+      </span>
+    )
+  }
+
   return (
     <Link to="/prices" className={`price-ticker${variant === 'board' ? ' price-ticker--board' : ''}`} aria-label="مشاهده قیمت فلزات">
-      <span className="price-ticker__track">
-        {renderItems.map((item, index) => {
-          const value = item.price_values?.[0] || item.price_values || {}
-          const price = Number(value.current_value)
-          if (!price) return null
-          const change = value.change_percent == null ? null : Number(value.change_percent)
-          return (
-            <span className="price-ticker__item" key={`${item.key}-${index}`}>
-              <span className="price-ticker__label">{item.label_fa}</span>
-              <span className="price-ticker__value">{formatPrice(price)}</span>
-              <span className="price-ticker__unit">{item.unit}</span>
-              {change != null && <span className={`price-ticker__change ${change >= 0 ? 'price-ticker__change--up' : 'price-ticker__change--down'}`}>
-                {change >= 0 ? '▲' : '▼'} {formatPrice(Math.abs(change))}٪
-              </span>}
-            </span>
-          )
-        })}
-      </span>
+      <span className="price-ticker__track">{renderItems.map(renderPriceItem)}</span>
+      {variant === 'board' && (
+        <span className="price-ticker__fixed" aria-label="جدول ثابت قیمت‌ها">
+          <span className="price-ticker__fixed-row price-ticker__fixed-row--head">
+            <span>نام کالا</span><span>قیمت آنلاین</span><span>میزان تغییر</span>
+          </span>
+          {items.map((item, index) => {
+            const value = item.price_values?.[0] || item.price_values || {}
+            const price = Number(value.current_value)
+            if (!price) return null
+            const change = value.change_percent == null ? null : Number(value.change_percent)
+            const isUp = change != null && change >= 0
+            return (
+              <span className="price-ticker__fixed-row" key={`fixed-${item.key}-${index}`}>
+                <span className="price-ticker__fixed-name">{item.label_fa}</span>
+                <span className="price-ticker__fixed-price">{formatPrice(price)} <small>{item.unit}</small></span>
+                <span className={`price-ticker__fixed-change ${change == null ? '' : isUp ? 'is-up' : 'is-down'}`}>
+                  {change == null ? '—' : `${isUp ? '▲' : '▼'} ${formatPrice(Math.abs(change))}٪`}
+                </span>
+              </span>
+            )
+          })}
+        </span>
+      )}
     </Link>
   )
 }
