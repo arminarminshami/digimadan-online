@@ -19,6 +19,7 @@ import {
 import { getMyProfile, isIdentityComplete } from '../services/profileService'
 import { LoadingBlock } from '../components/StatusBlocks'
 import ErrorModal from '../components/ErrorModal'
+import { normalizeNumericInput } from '../lib/normalizeDigits'
 import './SubmitAd.css'
 
 const EMPTY_FORM = {
@@ -491,10 +492,11 @@ export default function SubmitAd() {
                 <label className="admin-field">
                   <span>{form.ad_type === 'buy' ? 'تناژ مورد نیاز' : 'تناژ بار موجود (دپو)'}</span>
                   <input
-                    type="number"
+                    type="text"
+                  inputMode="decimal"
                     step="0.01"
                     value={form.tonnage}
-                    onChange={(e) => updateField('tonnage', e.target.value)}
+                    onChange={(e) => updateField('tonnage', normalizeNumericInput(e.target.value))}
                     placeholder="مثال: 500 تن"
                   />
                 </label>
@@ -502,10 +504,11 @@ export default function SubmitAd() {
                 <label className="admin-field">
                   <span>درصد خلوص (اختیاری)</span>
                   <input
-                    type="number"
+                    type="text"
+                  inputMode="decimal"
                     step="0.01"
                     value={form.purity_percent}
-                    onChange={(e) => updateField('purity_percent', e.target.value)}
+                    onChange={(e) => updateField('purity_percent', normalizeNumericInput(e.target.value))}
                     placeholder="مثلا 92.5"
                   />
                 </label>
@@ -522,10 +525,11 @@ export default function SubmitAd() {
                 <label className="admin-field">
                   <span>درصد رطوبت (اختیاری)</span>
                   <input
-                    type="number"
+                    type="text"
+                  inputMode="decimal"
                     step="0.01"
                     value={form.humidity_percent}
-                    onChange={(e) => updateField('humidity_percent', e.target.value)}
+                    onChange={(e) => updateField('humidity_percent', normalizeNumericInput(e.target.value))}
                     placeholder="مثلا 4"
                   />
                 </label>
@@ -591,10 +595,11 @@ export default function SubmitAd() {
                 <label className="admin-field">
                   <span>مساحت محدوده (هکتار، اختیاری)</span>
                   <input
-                    type="number"
+                    type="text"
+                  inputMode="decimal"
                     step="0.01"
                     value={form.mine_area_hectares}
-                    onChange={(e) => updateField('mine_area_hectares', e.target.value)}
+                    onChange={(e) => updateField('mine_area_hectares', normalizeNumericInput(e.target.value))}
                     placeholder="مثال: 120"
                   />
                 </label>
@@ -602,10 +607,11 @@ export default function SubmitAd() {
                 <label className="admin-field">
                   <span>ذخیره تخمینی (تن، اختیاری)</span>
                   <input
-                    type="number"
+                    type="text"
+                  inputMode="decimal"
                     step="0.01"
                     value={form.mine_reserve_tons}
-                    onChange={(e) => updateField('mine_reserve_tons', e.target.value)}
+                    onChange={(e) => updateField('mine_reserve_tons', normalizeNumericInput(e.target.value))}
                     placeholder="مثال: 500000"
                   />
                 </label>
@@ -654,9 +660,10 @@ export default function SubmitAd() {
                 <label className="admin-field">
                   <span>سال ساخت (اختیاری)</span>
                   <input
-                    type="number"
+                    type="text"
+                  inputMode="decimal"
                     value={form.machine_year}
-                    onChange={(e) => updateField('machine_year', e.target.value)}
+                    onChange={(e) => updateField('machine_year', normalizeNumericInput(e.target.value))}
                     placeholder="مثال: 1399"
                   />
                 </label>
@@ -677,9 +684,10 @@ export default function SubmitAd() {
                 <label className="admin-field">
                   <span>ساعت کارکرد (اختیاری)</span>
                   <input
-                    type="number"
+                    type="text"
+                  inputMode="decimal"
                     value={form.machine_working_hours}
-                    onChange={(e) => updateField('machine_working_hours', e.target.value)}
+                    onChange={(e) => updateField('machine_working_hours', normalizeNumericInput(e.target.value))}
                     placeholder="مثال: 4500"
                   />
                 </label>
@@ -704,7 +712,7 @@ export default function SubmitAd() {
               <span>شماره تماس دوم (اختیاری)</span>
               <input
                 value={form.secondary_phone}
-                onChange={(e) => updateField('secondary_phone', e.target.value)}
+                onChange={(e) => updateField('secondary_phone', normalizeNumericInput(e.target.value))}
                 placeholder="0912xxxxxxx"
               />
             </label>
@@ -796,9 +804,10 @@ export default function SubmitAd() {
               </span>
               <input
                 required
-                type="number"
+                type="text"
+                  inputMode="decimal"
                 value={form.base_price}
-                onChange={(e) => updateField('base_price', e.target.value)}
+                onChange={(e) => updateField('base_price', normalizeNumericInput(e.target.value))}
                 placeholder="مثال: 15000000"
               />
             </label>

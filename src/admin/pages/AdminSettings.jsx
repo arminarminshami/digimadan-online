@@ -3,6 +3,7 @@ import { getSmsConfig, updateSmsConfig, getSmsLog, getSmsReport } from '../../se
 import { getPriceProviderConfig, updatePriceProviderConfig, getAllPrices, manuallyUpdatePrice } from '../../services/priceService'
 import { AdminPageHead, AdminCard, Toast } from '../components/AdminUI'
 import { LoadingBlock } from '../../components/StatusBlocks'
+import { normalizeNumericInput, toEnglishDigits } from '../../lib/normalizeDigits'
 import './AdminSettings.css'
 
 function ConfigSection({ title, description, children }) {
@@ -33,7 +34,7 @@ export default function AdminSettings() {
   async function loadAll() {
     setLoading(true)
     try {
-      const [smsData, logData, priceConfigData, pricesData, aiData] = await Promise.all([
+      const [smsData, logData, priceConfigData, pricesData] = await Promise.all([
         getSmsConfig(),
         getSmsLog({ limit: 10 }),
         getPriceProviderConfig(),
@@ -150,7 +151,7 @@ export default function AdminSettings() {
 
   return (
     <div>
-      <AdminPageHead title="تنظیمات سرویس‌ها" description="پیامک، قیمت و هوش‌مصنوعی — همه از همینجا قابل تنظیم است" />
+      <AdminPageHead title="تنظیمات سرویس‌ها" description="پیامک و قیمت — همه از همینجا قابل تنظیم است" />
 
       <div className="admin-settings__grid">
         <ConfigSection
@@ -252,10 +253,11 @@ export default function AdminSettings() {
                   style={{ padding: '6px 8px', borderRadius: 6, border: '1.5px solid var(--color-border)', flex: 1, minWidth: 140 }}
                 />
                 <input
-                  type="number"
+                  type="text"
+                  inputMode="decimal"
                   placeholder="تعداد"
                   value={messagesQuery.count}
-                  onChange={(e) => setMessagesQuery((q) => ({ ...q, count: e.target.value }))}
+                  onChange={(e) => setMessagesQuery((q) => ({ ...q, count: normalizeNumericInput(e.target.value) }))}
                   style={{ width: 80, padding: '6px 8px', borderRadius: 6, border: '1.5px solid var(--color-border)' }}
                 />
                 <button type="button" className="btn btn-outline btn-sm" onClick={handleFetchMessages} disabled={checkingReport === 'messages'}>
@@ -274,7 +276,7 @@ export default function AdminSettings() {
                 <input
                   placeholder="شناسه‌ها را با کاما جدا کنید، مثلا: 3741437414, 3741537415"
                   value={statusRecIds}
-                  onChange={(e) => setStatusRecIds(e.target.value)}
+                  onChange={(e) => setStatusRecIds(toEnglishDigits(e.target.value))}
                   style={{ padding: '6px 8px', borderRadius: 6, border: '1.5px solid var(--color-border)', flex: 1, minWidth: 220 }}
                 />
                 <button type="button" className="btn btn-outline btn-sm" onClick={handleFetchStatus} disabled={checkingReport === 'status'}>
@@ -347,9 +349,10 @@ export default function AdminSettings() {
             <label className="admin-field">
               <span>فاصله‌ی بروزرسانی (دقیقه)</span>
               <input
-                type="number"
+                type="text"
+                  inputMode="decimal"
                 value={priceConfig.refresh_interval_minutes}
-                onChange={(e) => setPriceConfig({ ...priceConfig, refresh_interval_minutes: e.target.value })}
+                onChange={(e) => setPriceConfig({ ...priceConfig, refresh_interval_minutes: normalizeNumericInput(e.target.value) })}
               />
             </label>
             <label className="admin-settings__toggle">
@@ -370,10 +373,11 @@ export default function AdminSettings() {
                 <li key={item.id}>
                   <span>{item.label_fa}</span>
                   <input
-                    type="number"
+                    type="text"
+                  inputMode="decimal"
                     placeholder={item.price_values?.[0]?.current_value ?? 'مقدار جدید'}
                     value={iranianEdits[item.id] || ''}
-                    onChange={(e) => setIranianEdits((prev) => ({ ...prev, [item.id]: e.target.value }))}
+                    onChange={(e) => setIranianEdits((prev) => ({ ...prev, [item.id]: normalizeNumericInput(e.target.value) }))}
                   />
                   <button type="button" className="btn btn-outline btn-sm" onClick={() => handleManualPriceUpdate(item)}>
                     بروزرسانی

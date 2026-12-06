@@ -5,6 +5,7 @@ import { AdminPageHead, Toast } from '../components/AdminUI'
 import { LoadingBlock, ErrorBlock } from '../../components/StatusBlocks'
 import { PROVINCES, CITIES_BY_PROVINCE, USER_SPECIALTIES, COMPANY_ACTIVITY_TYPES } from '../../lib/constants'
 import JalaliDateSelect from '../../components/JalaliDateSelect'
+import { normalizeIntegerInput } from '../../lib/normalizeDigits'
 import './AdminAdForm.css'
 
 const EMPTY_FORM = {
@@ -139,7 +140,7 @@ export default function AdminUserForm() {
             <input
               required
               value={form.phone}
-              onChange={(e) => updateField('phone', e.target.value)}
+              onChange={(e) => updateField('phone', normalizeIntegerInput(e.target.value))}
               placeholder="0912xxxxxxx"
             />
           </label>
@@ -156,7 +157,7 @@ export default function AdminUserForm() {
 
           <label className="admin-field">
             <span>کد ملی</span>
-            <input value={form.national_id} onChange={(e) => updateField('national_id', e.target.value)} />
+            <input value={form.national_id} onChange={(e) => updateField('national_id', normalizeIntegerInput(e.target.value))} />
           </label>
 
           <label className="admin-field">
@@ -194,7 +195,7 @@ export default function AdminUserForm() {
 
           <label className="admin-field">
             <span>کد پستی</span>
-            <input value={form.postal_code} onChange={(e) => updateField('postal_code', e.target.value)} />
+            <input value={form.postal_code} onChange={(e) => updateField('postal_code', normalizeIntegerInput(e.target.value))} />
           </label>
 
           <label className="admin-field">
@@ -229,7 +230,7 @@ export default function AdminUserForm() {
             <span>شناسه ملی شرکت</span>
             <input
               value={form.company_national_id}
-              onChange={(e) => updateField('company_national_id', e.target.value)}
+              onChange={(e) => updateField('company_national_id', normalizeIntegerInput(e.target.value))}
             />
           </label>
 

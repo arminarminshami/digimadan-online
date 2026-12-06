@@ -4,6 +4,7 @@ import { AdminPageHead, AdminCard, Toast } from '../components/AdminUI'
 import { LoadingBlock, EmptyBlock, ErrorBlock } from '../../components/StatusBlocks'
 import { formatJalaliDateTime } from '../../components/JalaliDateSelect'
 import { WALLET_REASON_LABELS } from '../../lib/constants'
+import { normalizeNumericInput } from '../../lib/normalizeDigits'
 
 export default function AdminWallets() {
   const [rows, setRows] = useState([])
@@ -200,9 +201,10 @@ export default function AdminWallets() {
             <label className="admin-field">
               <span>مقدار تغییر (برای کسر، عدد منفی وارد کنید)</span>
               <input
-                type="number"
+                type="text"
+                  inputMode="decimal"
                 value={amount}
-                onChange={(e) => setAmount(e.target.value)}
+                onChange={(e) => setAmount(normalizeNumericInput(e.target.value))}
                 placeholder="مثال: 50 یا 50-"
               />
             </label>

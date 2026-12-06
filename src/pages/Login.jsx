@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import { sendOtp, verifyOtpAndLogin } from '../services/smsService'
 import { ensurePhoneOnLogin, getMyProfile, isIdentityComplete } from '../services/profileService'
+import { normalizeIntegerInput } from '../lib/normalizeDigits'
 import './Login.css'
 
 const PHONE_REGEX = /^09\d{9}$/
@@ -25,6 +26,22 @@ export default function Login() {
   // برای جلوگیری از ارسال/تایید تکراری وقتی کاربر همچنان تایپ می‌کند
   const otpSentForPhone = useRef(null)
   const verifiedForCode = useRef(null)
+
+  // Chrome اندروید با Web OTP و iOS با autocomplete استاندارد می‌توانند کد
+  // پیامک را مستقیماً در همین فیلد پیشنهاد/قرار دهند.
+  useEffect(() => {
+    if (step !== 'code' || !('OTPCredential' in window) || !navigator.credentials?.get) return undefined
+
+    const controller = new AbortController()
+    navigator.credentials
+      .get({ otp: { transport: ['sms'] }, signal: controller.signal })
+      .then((otp) => {
+        if (otp?.code) setCode(normalizeIntegerInput(otp.code).slice(0, OTP_MAX_LENGTH))
+      })
+      .catch(() => {})
+
+    return () => controller.abort()
+  }, [step])
 
   // به محض این‌که شماره موبایل معتبر (۱۱ رقمی) کامل شد، خودکار کد را بفرست
   useEffect(() => {
@@ -149,10 +166,11 @@ export default function Login() {
               id="phone"
               type="tel"
               inputMode="numeric"
+              autoComplete="tel"
               maxLength={11}
               placeholder="09xxxxxxxxx"
               value={phone}
-              onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
+              onChange={(e) => setPhone(normalizeIntegerInput(e.target.value).slice(0, 11))}
               autoFocus
               required
             />
@@ -169,10 +187,13 @@ export default function Login() {
               id="code"
               type="text"
               inputMode="numeric"
+              name="one-time-code"
+              autoComplete="one-time-code"
+              pattern="[0-9]*"
               maxLength={OTP_MAX_LENGTH}
               placeholder="------"
               value={code}
-              onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, OTP_MAX_LENGTH))}
+              onChange={(e) => setCode(normalizeIntegerInput(e.target.value).slice(0, OTP_MAX_LENGTH))}
               autoFocus
               required
             />

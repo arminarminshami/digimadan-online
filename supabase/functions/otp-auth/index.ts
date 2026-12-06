@@ -15,6 +15,12 @@ const OTP_TTL_MINUTES = 5
 const RESEND_COOLDOWN_SECONDS = 60
 const MAX_VERIFY_ATTEMPTS = 5
 
+function toEnglishDigits(value: string) {
+  return String(value || '')
+    .replace(/[\u06F0-\u06F9]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
+    .replace(/[\u0660-\u0669]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+}
+
 function corsHeaders() {
   return {
     'Access-Control-Allow-Origin': '*',
@@ -38,7 +44,7 @@ function generateOtpCode() {
 
 function normalizeIranianPhone(phone) {
   // ورودی‌های رایج (09xxxxxxxxx یا 9xxxxxxxxx یا +989xxxxxxxxx) را یکسان می‌کند
-  const digits = phone.replace(/\D/g, '')
+  const digits = toEnglishDigits(phone).replace(/\D/g, '')
   if (digits.startsWith('98')) return '0' + digits.slice(2)
   if (digits.startsWith('0')) return digits
   return '0' + digits
@@ -157,7 +163,7 @@ Deno.serve(async (req) => {
   // ============================================================
   if (action === 'verify') {
     const phone = normalizeIranianPhone(String(body.phone || ''))
-    const code = String(body.code || '').trim()
+    const code = toEnglishDigits(String(body.code || '')).replace(/\D/g, '').trim()
 
     const { data: otpRow } = await supabase
       .from('sms_otp_codes')
