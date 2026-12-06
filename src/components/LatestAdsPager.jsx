@@ -97,8 +97,8 @@ export default function LatestAdsPager() {
 
       {!error && ads.length > 0 && (
         <div className={'ad-grid ad-grid--six' + (loading ? ' ad-grid--loading' : '')}>
-          {ads.map((ad) => (
-            <AdCard key={ad.id} ad={ad} />
+          {ads.map((ad, index) => (
+            <AdCard key={ad.id} ad={ad} eagerImage={index < 6} />
           ))}
         </div>
       )}

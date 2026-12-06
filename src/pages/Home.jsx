@@ -174,7 +174,7 @@ export default function Home() {
       <div className="strata-seam" />
 
       {/* Latest tender ads */}
-      <DepthSection className="section section--alt" depth={1}>
+      <section className="section section--alt latest-ads-section">
         <div className="container">
           <div className="section-head">
             <div>
@@ -188,7 +188,7 @@ export default function Home() {
 
           <LatestAdsPager />
         </div>
-      </DepthSection>
+      </section>
 
       <div className="strata-seam" />
 

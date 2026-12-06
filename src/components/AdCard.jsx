@@ -15,7 +15,7 @@ function formatToman(value) {
   return Number(value).toLocaleString('fa-IR') + ' تومان'
 }
 
-export default function AdCard({ ad }) {
+export default function AdCard({ ad, eagerImage = false }) {
   const cover = ad.images?.[0] || PLACEHOLDER_IMG
   const categoryLabel = AD_CATEGORY_MAP[ad.category] || ad.category
   const isSold = ad.status === 'sold' || ad.status === 'archived'
@@ -25,7 +25,7 @@ export default function AdCard({ ad }) {
   return (
     <Link to={`/ads/${ad.id}`} className="ad-card">
       <div className="ad-card__image-wrap">
-        <img src={cover} alt={ad.title} loading="lazy" />
+        <img src={cover} alt={ad.title} loading={eagerImage ? 'eager' : 'lazy'} decoding="async" />
         <span className="ad-card__category">{categoryLabel}</span>
         <span className={'ad-card__type-badge' + (isBuy ? ' ad-card__type-badge--buy' : '')}>
           {isBuy ? 'آگهی خرید' : 'آگهی فروش'}
@@ -53,4 +53,3 @@ export default function AdCard({ ad }) {
     </Link>
   )
 }
-
