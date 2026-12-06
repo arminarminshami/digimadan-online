@@ -86,11 +86,9 @@ export default function Prices() {
   if (loading) return <LoadingBlock label="در حال بارگذاری قیمت فلزات..." />
 
   return <div className="container prices-page">
-    <h1 className="section-title">تابلو قیمت دلار، طلا و سکه</h1>
-    <p className="prices-page__subtitle">قیمت دلار آزاد در بالای تابلو و پس از آن طلای ۱۸ و ۲۴ عیار، سکه تمام، نیم و ربع نمایش داده می‌شود. این ارقام تقریبی و راهنما هستند و قیمت قطعی خریدوفروش داخلی محسوب نمی‌شوند.</p>
+    <h1 className="section-title">مرجع قیمت بازار معدن ایران</h1>
     <MarketBoard items={items} />
     <div id="ore-market-prices"><OreMarketTables goldRows={oreMarket?.rows || []} goldObservedAt={oreMarket?.observed_at} /></div>
     {history.length > 1 && <section className="gold-chart" aria-label="نمودار قیمت طلا"><h2>روند قیمت طلای ۲۴ عیار (۳۰ روز اخیر)</h2><div dir="ltr"><ResponsiveContainer width="100%" height={240}><LineChart data={history}><CartesianGrid strokeDasharray="3 3" stroke="#34443b" /><XAxis dataKey="date" tick={{ fontSize: 11 }} /><YAxis domain={chartDomain} width={56} tickFormatter={(x) => fmt(x / 1e6, 1) + 'م'} /><Tooltip formatter={(x) => [fmt(x) + ' تومان', 'قیمت']} /><Line type="monotone" dataKey="value" stroke="#b7e984" strokeWidth={2.4} dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer></div></section>}
-    <p className="gold-source">منبع فلزات: TGJU. به‌روزرسانی خودکار هر ۵ دقیقه انجام می‌شود. واحد هر فلز در ستون واحد مشخص شده است.</p>
   </div>
 }
