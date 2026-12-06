@@ -12,17 +12,17 @@ const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
 const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY)
 
 const SOURCES = [
-  { key: "usd", slug: "price_dollar_rl", label: "دلار آزاد", unit: "تومان" },
-  { key: "ir_gold_18k", slug: "geram18", label: "طلای ۱۸ عیار", unit: "تومان / گرم" },
-  { key: "ir_gold_24k", slug: "geram24", label: "طلای ۲۴ عیار", unit: "تومان / گرم" },
-  { key: "ir_coin_emami", slug: "sekee", label: "سکه تمام", unit: "تومان" },
-  { key: "ir_coin_half", slug: "nim", label: "نیم سکه", unit: "تومان" },
-  { key: "ir_coin_quarter", slug: "rob", label: "ربع سکه", unit: "تومان" },
-  { key: "cu", slug: "basemetal-copper", label: "مس", unit: "دلار / پوند" },
-  { key: "xagusd", slug: "silver", label: "نقره", unit: "دلار / انس" },
-  { key: "pb", slug: "basemetal-lead", label: "سرب", unit: "دلار / متریک‌تن" },
-  { key: "zn", slug: "basemetal-zinc", label: "روی", unit: "دلار / متریک‌تن" },
-  { key: "mn", slug: "basemetal-manganese", label: "منگنز", unit: "دلار / متریک‌تن" },
+  { key: "usd", slug: "price_dollar_rl", label: "دلار آزاد", unit: "تومان", scale: 0.1 },
+  { key: "ir_gold_18k", slug: "geram18", label: "طلای ۱۸ عیار", unit: "تومان / گرم", scale: 0.1 },
+  { key: "ir_gold_24k", slug: "geram24", label: "طلای ۲۴ عیار", unit: "تومان / گرم", scale: 0.1 },
+  { key: "ir_coin_emami", slug: "sekee", label: "سکه تمام", unit: "تومان", scale: 0.1 },
+  { key: "ir_coin_half", slug: "nim", label: "نیم سکه", unit: "تومان", scale: 0.1 },
+  { key: "ir_coin_quarter", slug: "rob", label: "ربع سکه", unit: "تومان", scale: 0.1 },
+  { key: "cu", slug: "basemetal-copper", label: "مس", unit: "دلار / پوند", scale: 1 },
+  { key: "xagusd", slug: "silver", label: "نقره", unit: "دلار / انس", scale: 1 },
+  { key: "pb", slug: "basemetal-lead", label: "سرب", unit: "دلار / متریک‌تن", scale: 1 },
+  { key: "zn", slug: "basemetal-zinc", label: "روی", unit: "دلار / متریک‌تن", scale: 1 },
+  { key: "mn", slug: "basemetal-manganese", label: "منگنز", unit: "دلار / متریک‌تن", scale: 1 },
 ] as const
 
 function parseNumber(value: string) {
@@ -50,7 +50,7 @@ async function fetchSource(source: (typeof SOURCES)[number]) {
   const html = await response.text()
   const value = extractLastTrade(html)
   if (value == null || value <= 0) throw new Error("مقدار معتبر در پاسخ منبع پیدا نشد")
-  return { ...source, value }
+  return { ...source, value: value * source.scale }
 }
 
 Deno.serve(async (request) => {
