@@ -12,23 +12,19 @@ const GOLD_KEY = 'ir_gold_24k'
 const fmt = (n, d = 0) => Number(n).toLocaleString('fa-IR', { maximumFractionDigits: d })
 const getValue = (item) => item?.price_values?.[0] || item?.price_values || null
 
-function PriceCard({ item, isGold }) {
-  const value = getValue(item)
-  const price = Number(value?.current_value) || 0
-  const change = value?.change_percent == null ? null : Number(value.change_percent)
-  const updated = value?.updated_at ? new Date(value.updated_at) : null
-  const stale = !updated || (Date.now() - updated.getTime()) > 6 * 60 * 60 * 1000
-  const trend = change == null ? 'flat' : change > 0 ? 'up' : change < 0 ? 'down' : 'flat'
-  return (
-    <article className={`metal-card ${isGold ? 'metal-card--gold' : ''}`}>
-      <div className="metal-card__top"><h2>{item.label_fa}</h2><span>{item.unit}</span></div>
-      {price > 0 ? <>
-        <strong className="metal-card__value">{fmt(price, 2)}</strong>
-        {change != null && <span className={`metal-card__change metal-card__change--${trend}`}>{trend === 'up' ? '▲' : trend === 'down' ? '▼' : '■'} {fmt(Math.abs(change), 2)}٪</span>}
-        <div className="metal-card__meta">{updated && <>به‌روزرسانی: {updated.toLocaleDateString('fa-IR')}، {updated.toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' })}</>}{stale && <b>اطلاعات ممکن است قدیمی باشد</b>}</div>
-      </> : <p className="metal-card__empty">فعلاً قیمت در دسترس نیست.</p>}
-    </article>
-  )
+function MarketBoard({ items }) {
+  return <section className="market-board" aria-label="تابلو قیمت آنلاین مواد معدنی">
+    <div className="market-board__title"><span className="market-board__live">● زنده</span><strong>تابلو قیمت آنلاین مواد معدنی</strong><small>به‌روزرسانی خودکار هر ۵ دقیقه</small></div>
+    <div className="market-board__scroll"><table className="market-board__table"><thead><tr><th>نام کالا</th><th>قیمت آنلاین</th><th>میزان تغییر</th><th>واحد</th></tr></thead><tbody>
+      {items.map((item) => {
+        const value = getValue(item)
+        const price = Number(value?.current_value) || 0
+        const change = value?.change_percent == null ? null : Number(value.change_percent)
+        const trend = change == null ? 'flat' : change > 0 ? 'up' : change < 0 ? 'down' : 'flat'
+        return <tr key={item.key}><td className="market-board__name">{item.label_fa}</td><td className="market-board__price">{price > 0 ? fmt(price, 2) : '—'}</td><td className={`market-board__change market-board__change--${trend}`}>{change == null ? '—' : `${trend === 'up' ? '▲' : trend === 'down' ? '▼' : '■'} ${fmt(Math.abs(change), 2)}٪`}</td><td className="market-board__unit">{item.unit || '—'}</td></tr>
+      })}
+    </tbody></table></div>
+  </section>
 }
 
 export default function Prices() {
@@ -39,9 +35,9 @@ export default function Prices() {
   const [oreMarket, setOreMarket] = useState(null)
 
   useSeo({
-    title: 'قیمت فلزات و خاک طلا در ایران',
-    description: 'قیمت لحظه‌ای طلا، مس، نقره، سرب، روی و منگنز؛ جدول قیمت مرجع خاک و کلوخه طلا، مس، روی و منگنز با عیار، واحد، تاریخ و منبع.',
-    keywords: 'قیمت خاک طلا، قیمت کلوخه طلا، قیمت خاک مس، قیمت کلوخه مس، قیمت خاک روی، قیمت منگنز، قیمت فلزات ایران',
+    title: 'قیمت مواد معدنی و خاک مواد معدنی در ایران',
+    description: 'تابلو قیمت آنلاین طلا، مس، نقره، سرب، روی و منگنز؛ جدول قیمت مرجع خاک و کلوخه مواد معدنی با عیار، واحد، تاریخ و منبع.',
+    keywords: 'قیمت مواد معدنی، قیمت خاک طلا، قیمت کلوخه طلا، قیمت خاک مس، قیمت خاک روی، قیمت منگنز، قیمت فلزات ایران',
     path: '/prices',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -86,16 +82,15 @@ export default function Prices() {
 
   useEffect(() => { if (!loading && location.hash === '#ore-market-prices') document.getElementById('ore-market-prices')?.scrollIntoView({ behavior: 'smooth', block: 'start' }) }, [loading, location.hash])
 
-  const gold = items.find((item) => item.key === GOLD_KEY)
   const chartDomain = useMemo(() => ['auto', 'auto'], [])
   if (loading) return <LoadingBlock label="در حال بارگذاری قیمت فلزات..." />
 
   return <div className="container prices-page">
-    <h1 className="section-title">قیمت فلزات و خاک و کلوخه معدنی</h1>
-    <p className="prices-page__subtitle">قیمت‌های بازار جهانی/بازاری با واحد واقعی هر فلز؛ داده‌ها تقریبی و راهنما هستند و قیمت قطعی خریدوفروش داخلی محسوب نمی‌شوند.</p>
-    <section className="metal-grid" aria-label="قیمت فلزات">{items.map((item) => <PriceCard key={item.key} item={item} isGold={item.key === GOLD_KEY} />)}</section>
+    <h1 className="section-title">تابلو قیمت مواد معدنی</h1>
+    <p className="prices-page__subtitle">قیمت‌های آنلاین و مرجع بازار برای فلزات و مواد معدنی؛ این ارقام تقریبی و راهنما هستند و قیمت قطعی خریدوفروش داخلی محسوب نمی‌شوند.</p>
+    <MarketBoard items={items} />
     <div id="ore-market-prices"><OreMarketTables goldRows={oreMarket?.rows || []} goldObservedAt={oreMarket?.observed_at} /></div>
-    {history.length > 1 && <section className="gold-chart" aria-label="نمودار قیمت طلا"><h2>روند قیمت طلای ۲۴ عیار (۳۰ روز اخیر)</h2><div dir="ltr"><ResponsiveContainer width="100%" height={240}><LineChart data={history}><CartesianGrid strokeDasharray="3 3" stroke="#E2DCCB" /><XAxis dataKey="date" tick={{ fontSize: 11 }} /><YAxis domain={chartDomain} width={56} tickFormatter={(x) => fmt(x / 1e6, 1) + 'م'} /><Tooltip formatter={(x) => [fmt(x) + ' تومان', 'قیمت']} /><Line type="monotone" dataKey="value" stroke="#C2703D" strokeWidth={2.4} dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer></div></section>}
-    <p className="gold-source">منبع فلزات: TGJU. به‌روزرسانی خودکار هر ۵ دقیقه انجام می‌شود. واحدها یکسان نیستند: مس برحسب پوند، نقره برحسب انس و سرب، روی و منگنز برحسب متریک‌تن نمایش داده می‌شوند.</p>
+    {history.length > 1 && <section className="gold-chart" aria-label="نمودار قیمت طلا"><h2>روند قیمت طلای ۲۴ عیار (۳۰ روز اخیر)</h2><div dir="ltr"><ResponsiveContainer width="100%" height={240}><LineChart data={history}><CartesianGrid strokeDasharray="3 3" stroke="#34443b" /><XAxis dataKey="date" tick={{ fontSize: 11 }} /><YAxis domain={chartDomain} width={56} tickFormatter={(x) => fmt(x / 1e6, 1) + 'م'} /><Tooltip formatter={(x) => [fmt(x) + ' تومان', 'قیمت']} /><Line type="monotone" dataKey="value" stroke="#b7e984" strokeWidth={2.4} dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer></div></section>}
+    <p className="gold-source">منبع فلزات: TGJU. به‌روزرسانی خودکار هر ۵ دقیقه انجام می‌شود. واحد هر فلز در ستون واحد مشخص شده است.</p>
   </div>
 }

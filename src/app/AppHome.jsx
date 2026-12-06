@@ -10,6 +10,7 @@ import './AppHome.css'
 
 // نه کاشی صفحه اول (۳×۳): دسته‌بندی‌های آگهی + بخش‌های پربازدید
 export const HOME_TILES = [
+  { to: '/prices', label: 'قیمت مواد معدنی', icon: 'chart', color: '#2E8B7A' },
   { to: '/ads?category=mineral_materials', label: 'مواد معدنی', icon: 'gem', color: '#C2703D' },
   { to: '/ads?category=mines', label: 'معادن', icon: 'mountain', color: '#7A6A58' },
   { to: '/ads?category=exploration_extraction', label: 'اکتشاف و استخراج', icon: 'search', color: '#3E7CB1' },
@@ -17,7 +18,6 @@ export const HOME_TILES = [
   { to: '/ads?category=mining_machinery', label: 'ماشین‌آلات معدنی', icon: 'wrench', color: '#D9822B' },
   { to: '/lab-equipment', label: 'تجهیزات آزمایشگاهی', icon: 'flask', color: '#8E5BB5' },
   { to: '/auctions', label: 'مزایده‌ها', icon: 'gavel', color: '#B5483A' },
-  { to: '/prices', label: 'قیمت طلا و ماشین‌حساب', icon: 'calc', color: '#2E8B7A' },
   { to: '/news', label: 'اخبار', icon: 'news', color: '#3A6EA5' },
 ]
 
@@ -97,6 +97,7 @@ export default function AppHome() {
           <Link to="/prices" className="app-home__price-board-link">جزئیات</Link>
         </div>
         <PriceTicker variant="board" />
+        <Link to="/prices" className="app-home__price-board-button">مشاهده تابلو کامل قیمت مواد معدنی <span aria-hidden="true">←</span></Link>
       </section>
 
       <section className="app-home__grid" aria-label="بخش‌های دیجی‌معدن">

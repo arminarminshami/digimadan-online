@@ -84,6 +84,22 @@
   font-weight: 800;
 }
 
+.app-home__price-board-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 42px;
+  padding: 0 14px;
+  color: #142016;
+  background: linear-gradient(90deg, #b7e984, #8ecb68);
+  font-size: .78rem;
+  font-weight: 900;
+  text-decoration: none;
+}
+
+.app-home__price-board-button span { font-size: 1.15rem; }
+
 .app-home__bar {
   display: flex;
   align-items: center;

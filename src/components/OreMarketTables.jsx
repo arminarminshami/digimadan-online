@@ -59,7 +59,7 @@ function Table({ rows, goldRows }) {
 
 export default function OreMarketTables({ goldRows = [], goldObservedAt }) {
   return <section className="ore-markets" aria-label="قیمت خاک و کلوخه فلزات در بازار ایران">
-    <header className="ore-markets__head"><div><h2>قیمت مرجع خاک و کلوخه در بازار ایران</h2><p>ماشین‌حساب حذف شده و به‌جای آن، قیمت‌های منتشرشده برای مواد معدنی خام در جدول‌های زیر آمده است. هر جدول نوع داده، تاریخ و منبع خودش را دارد.</p></div><span className="ore-markets__notice">قیمت قطعی همه معاملات نیست</span></header>
+    <header className="ore-markets__head"><div><h2>قیمت خاک مواد معدنی</h2><p>قیمت‌های منتشرشده برای خاک و کلوخه مواد معدنی در جدول‌های زیر آمده است. هر جدول نوع داده، تاریخ و منبع خودش را دارد.</p></div><span className="ore-markets__notice">قیمت قطعی همه معاملات نیست</span></header>
     <div className="ore-markets__grid">{ORE_MARKET_TABLES.map((table) => <article className={`ore-table-card ore-table-card--${table.tone || 'default'}`} key={table.key}>
       <div className="ore-table-card__top"><div><h3>{table.title}</h3><p>{table.material}</p></div><span>{table.status}</span></div>
       <p className="ore-table-card__description">{table.description}</p>

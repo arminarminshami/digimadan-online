@@ -14,7 +14,7 @@ import './AppLayout.css'
 const TITLES = {
   '/ads': 'آگهی‌ها',
   '/auctions': 'مزایده‌ها',
-  '/prices': 'قیمت طلا و ماشین‌حساب',
+  '/prices': 'قیمت مواد معدنی',
   '/news': 'اخبار',
   '/articles': 'مقالات',
   '/lab-equipment': 'تجهیزات آزمایشگاهی',

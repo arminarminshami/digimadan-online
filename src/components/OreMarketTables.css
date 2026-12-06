@@ -1,26 +1,26 @@
-.ore-markets { margin-top: 24px; padding: 22px; border: 1px solid var(--color-border); border-radius: 24px; background: #fbfaf7; }
+.ore-markets { margin-top: 24px; padding: 18px; border: 2px solid #414c43; border-radius: 18px; background: #101713; color: #eff8e7; box-shadow: 0 12px 28px rgba(18, 28, 21, .14); }
 .ore-markets__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; margin-bottom: 18px; }
-.ore-markets__head h2 { margin: 0 0 8px; font-size: 1.15rem; }
-.ore-markets__head p, .ore-table-card__description { margin: 0; color: var(--color-ink-soft); line-height: 1.9; font-size: .82rem; }
-.ore-markets__notice, .ore-table-card__top > span { flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; background: #f2e5d6; color: #8b4f27; font-size: .7rem; font-weight: 800; }
-.ore-markets__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.ore-table-card { min-width: 0; padding: 16px; border: 1px solid var(--color-border); border-radius: 18px; background: #fff; box-shadow: 0 6px 18px rgba(40, 35, 25, .05); }
-.ore-table-card--gold { border-color: #d8b55c; background: linear-gradient(145deg, #fffdf5, #fff8e5); }
-.ore-table-card--warning { border-color: #e7b6a7; background: #fffaf8; }
-.ore-table-card--muted { background: #f4f3f0; }
+.ore-markets__head h2 { margin: 0 0 8px; color: #eff8e7; font-size: 1.15rem; }
+.ore-markets__head p, .ore-table-card__description { margin: 0; color: #a8bd9d; line-height: 1.9; font-size: .82rem; }
+.ore-markets__notice, .ore-table-card__top > span { flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; background: rgba(239, 141, 131, .12); color: #ef8d83; font-size: .7rem; font-weight: 800; }
+.ore-markets__grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.ore-table-card { min-width: 0; padding: 14px; border: 1px solid #39483d; border-radius: 12px; background: #17221b; box-shadow: inset 0 0 0 1px rgba(183, 233, 132, .06); }
+.ore-table-card--gold { border-color: #839b55; background: linear-gradient(145deg, #1c2a1e, #17221b); }
+.ore-table-card--warning { border-color: #80534d; }
+.ore-table-card--muted { background: #1b211d; }
 .ore-table-card__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
 .ore-table-card__top h3 { margin: 0; font-size: 1rem; }
-.ore-table-card__top p { margin: 4px 0 0; color: var(--color-ink-soft); font-size: .75rem; }
+.ore-table-card__top p { margin: 4px 0 0; color: #a8bd9d; font-size: .75rem; }
 .ore-table-card__description { min-height: 48px; margin-top: 13px; font-size: .76rem; }
-.ore-table__scroll { max-height: 250px; overflow: auto; margin-top: 12px; border: 1px solid #eee8dd; border-radius: 12px; }
+.ore-table__scroll { max-height: 250px; overflow: auto; margin-top: 12px; border: 1px solid #39483d; border-radius: 10px; }
 .ore-table { width: 100%; border-collapse: collapse; font-size: .76rem; }
-.ore-table th, .ore-table td { padding: 9px 8px; border-bottom: 1px solid #eee8dd; text-align: right; white-space: nowrap; }
-.ore-table th { position: sticky; top: 0; z-index: 1; background: #f8f3e9; color: var(--color-ink-soft); font-size: .68rem; }
+.ore-table th, .ore-table td { padding: 9px 8px; border-bottom: 1px solid rgba(183, 233, 132, .14); text-align: right; white-space: nowrap; }
+.ore-table th { position: sticky; top: 0; z-index: 1; background: #223127; color: #a8bd9d; font-size: .68rem; }
 .ore-table tr:last-child td { border-bottom: 0; }
-.ore-table td:nth-child(2) { color: #9b572e; font-weight: 800; font-variant-numeric: tabular-nums; }
-.ore-table__empty { min-height: 90px; margin: 12px 0 0; padding: 14px; border-radius: 12px; background: #ebe9e4; color: var(--color-ink-soft); font-size: .78rem; line-height: 1.9; }
-.ore-table-card footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; color: var(--color-ink-soft); font-size: .68rem; line-height: 1.8; }
-.ore-table-card footer a { color: #9b572e; text-decoration: none; }
+.ore-table td:nth-child(2) { color: #b7e984; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ore-table__empty { min-height: 90px; margin: 12px 0 0; padding: 14px; border-radius: 12px; background: #222b24; color: #a8bd9d; font-size: .78rem; line-height: 1.9; }
+.ore-table-card footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 12px; color: #a8bd9d; font-size: .68rem; line-height: 1.8; }
+.ore-table-card footer a { color: #b7e984; text-decoration: none; }
 .ore-table-card footer a:hover { text-decoration: underline; }
-.ore-markets__footnote { margin: 16px 2px 0; color: var(--color-ink-soft); font-size: .75rem; line-height: 1.9; text-align: center; }
+.ore-markets__footnote { margin: 16px 2px 0; color: #a8bd9d; font-size: .75rem; line-height: 1.9; text-align: center; }
 @media (max-width: 720px) { .ore-markets { padding: 16px 12px; border-radius: 20px; } .ore-markets__head { flex-direction: column; gap: 10px; } .ore-markets__grid { grid-template-columns: 1fr; gap: 10px; } .ore-table-card__description { min-height: 0; } .ore-table-card footer { flex-direction: column; gap: 2px; } }
