@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getActiveBanners } from '../services/bannerService'
 import LatestAdsPager from '../components/LatestAdsPager'
 import DepthSection from '../components/DepthSection'
 import GlobalSearchBar from '../components/GlobalSearchBar'
@@ -43,24 +42,6 @@ const CATEGORY_ICONS = {
 }
 
 export default function Home() {
-  const [banners, setBanners] = useState([])
-  const [bannerIndex, setBannerIndex] = useState(0)
-
-  useEffect(() => {
-    getActiveBanners()
-      .then(setBanners)
-      .catch(() => setBanners([]))
-  }, [])
-
-  // چرخش خودکار بنرها هر ۶ ثانیه، فقط وقتی بیش از یک بنر فعال داریم
-  useEffect(() => {
-    if (banners.length < 2) return
-    const timer = setInterval(() => {
-      setBannerIndex((i) => (i + 1) % banners.length)
-    }, 6000)
-    return () => clearInterval(timer)
-  }, [banners])
-
   // صفحه‌ی اصلی: معرفی سازمان به گوگل تا سایت به‌عنوان یک کسب‌وکار شناخته شود
   useSeo({
     description:
@@ -88,48 +69,15 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero banner — یک تصویر افقی بزرگ با متن روی آن؛ اگر چند بنر فعال باشد، خودکار می‌چرخد */}
-      <section className="hero-banner">
-        {banners.length > 0 ? (
-          banners.map((b, i) => (
-            <img
-              key={b.id}
-              src={b.image_url}
-              alt="دیجی‌معدن"
-              loading={i === bannerIndex ? 'eager' : 'lazy'}
-              decoding="async"
-              className={'hero-banner__img' + (i === bannerIndex ? ' hero-banner__img--active' : '')}
-            />
-          ))
-        ) : (
-          <img src="/banner.jpg" alt="دیجی‌معدن" className="hero-banner__img hero-banner__img--active" />
-        )}
-        <div className="hero-banner__overlay" />
-        <div className="container hero-banner__content">
-          <h1 className="sr-only">
-            دیجی‌معدن — بازار آگهی‌های معدن ایران: خرید، فروش و مشارکت در صنعت معدن
-          </h1>
-          <div className="hero-banner__actions">
-            <Link to="/ads" className="btn btn-primary">
-              مشاهده آگهی‌ها
-            </Link>
-            <Link to="/submit-ad" className="btn btn-outline">
-              ثبت آگهی
-            </Link>
+      {/* تابلو قیمت به‌جای بنر؛ بنرها و دکمه‌های قبلی فعلاً غیرفعال هستند */}
+      <section className="home-bourse-board home-bourse-board--hero" aria-label="مرجع قیمت بازار معدن ایران">
+        <div className="container">
+          <div className="home-bourse-board__head">
+            <div><span className="home-bourse-board__live">● زنده</span><h1>مرجع قیمت بازار معدن ایران</h1><p>دلار، طلا، سکه و فلزات معدنی در یک تابلوی کامل بورس</p></div>
+            <Link to="/prices" className="section-link">جزئیات ←</Link>
           </div>
+          <PriceTicker variant="board" />
         </div>
-        {banners.length > 1 && (
-          <div className="hero-banner__dots">
-            {banners.map((b, i) => (
-              <button
-                key={b.id}
-                className={'hero-banner__dot' + (i === bannerIndex ? ' hero-banner__dot--active' : '')}
-                onClick={() => setBannerIndex(i)}
-                aria-label={`نمایش بنر ${i + 1}`}
-              />
-            ))}
-          </div>
-        )}
       </section>
 
       {/* Global site search */}
@@ -158,18 +106,6 @@ export default function Home() {
           </div>
         </div>
       </DepthSection>
-
-      <div className="strata-seam" />
-
-      <section className="home-bourse-board" aria-label="مرجع قیمت بازار معدن ایران">
-        <div className="container">
-          <div className="home-bourse-board__head">
-            <div><span className="home-bourse-board__live">● زنده</span><h2>مرجع قیمت بازار معدن ایران</h2><p>دلار، طلا، سکه و فلزات معدنی در یک تابلوی کامل بورس</p></div>
-            <Link to="/prices" className="section-link">جزئیات ←</Link>
-          </div>
-          <PriceTicker variant="board" />
-        </div>
-      </section>
 
       <div className="strata-seam" />
 
