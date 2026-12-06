@@ -11,6 +11,7 @@
 html.app-mode,
 html.app-mode body {
   overscroll-behavior-y: none;
+  overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
 }
@@ -25,12 +26,15 @@ html.app-mode body {
   max-width: 520px;
   margin: 0 auto;
   min-height: 100dvh;
+  overflow-x: hidden;
   background: var(--color-bg, #f6f3ec);
   padding-bottom: calc(var(--app-tab-h) + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
 }
 
 .app-page {
+  min-width: 0;
+  overflow-x: hidden;
   animation: app-page-in 0.24s ease backwards;
 }
 

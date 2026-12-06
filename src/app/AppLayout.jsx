@@ -91,6 +91,11 @@ function Shell({ children }) {
     syncPush()
   }, [isAuthenticated])
 
+  // هر آیکون یک صفحه‌ی مستقل است؛ صفحه‌ی مقصد همیشه از ابتدای محتوا باز شود.
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
+  }, [pathname, search])
+
   // راهنمای هر بخش بار اول خودکار باز می‌شود (راهنمای خانه در راهنمای خوش‌آمدگویی است)
   useEffect(() => {
     if (guideKey && guideKey !== 'home') autoGuide(guideKey)

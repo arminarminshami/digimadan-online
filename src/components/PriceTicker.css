@@ -36,6 +36,17 @@
 .price-ticker__change--up { color: #7fd19b; }
 .price-ticker__change--down { color: #f08f83; }
 
+/* نسخه‌ی داخل صفحه‌ی اصلی اپ: نوار باریک، خوانا و بدون اسکرول دستی افقی */
+.app-home__price-board .price-ticker {
+  border-radius: 0 0 18px 18px;
+  background: #2a2825;
+}
+
+.app-home__price-board .price-ticker__item {
+  padding-inline: 14px;
+  font-size: 0.74rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .price-ticker__track { animation: none; overflow-x: auto; }
 }

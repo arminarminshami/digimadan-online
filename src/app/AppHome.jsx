@@ -5,6 +5,7 @@ import { getMyProfile } from '../services/profileService'
 import AppIcon from './AppIcons'
 import AppTile from './AppTile'
 import { useGuide } from './GuideContext'
+import PriceTicker from '../components/PriceTicker'
 import './AppHome.css'
 
 // نه کاشی صفحه اول (۳×۳): دسته‌بندی‌های آگهی + بخش‌های پربازدید
@@ -96,6 +97,15 @@ export default function AppHome() {
           <AppIcon name="chevL" size={22} className="app-home__cta-arrow" />
         </Link>
       </header>
+
+      <section className="app-home__price-board" aria-label="تابلو قیمت‌های روزانه">
+        <div className="app-home__price-board-head">
+          <span className="app-home__price-board-dot" aria-hidden="true" />
+          <strong>تابلو قیمت‌های روزانه</strong>
+          <Link to="/prices" className="app-home__price-board-link">مشاهده همه</Link>
+        </div>
+        <PriceTicker />
+      </section>
 
       <section className="app-home__grid" aria-label="بخش‌های دیجی‌معدن">
         {HOME_TILES.map((t) => (
