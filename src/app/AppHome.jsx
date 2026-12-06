@@ -96,7 +96,7 @@ export default function AppHome() {
           </div>
           <Link to="/prices" className="app-home__price-board-link">جزئیات</Link>
         </div>
-        <PriceTicker variant="board" />
+        <PriceTicker variant="app-board" />
         <Link to="/prices" className="app-home__price-board-button">مشاهده تابلو کامل قیمت مواد معدنی <span aria-hidden="true">←</span></Link>
       </section>
 

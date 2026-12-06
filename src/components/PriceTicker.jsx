@@ -43,9 +43,9 @@ export default function PriceTicker({ variant = 'default' }) {
   }
 
   return (
-    <Link to="/prices" className={`price-ticker${variant === 'board' ? ' price-ticker--board' : ''}`} aria-label="مشاهده مرجع قیمت بازار معدن ایران">
+    <Link to="/prices" className={`price-ticker${variant === 'board' || variant === 'app-board' ? ' price-ticker--board' : ''}`} aria-label="مشاهده مرجع قیمت بازار معدن ایران">
       <span className="price-ticker__track">{renderItems.map(renderPriceItem)}</span>
-      {variant === 'board' && (
+      {(variant === 'board' || variant === 'app-board') && (
         <span className="price-ticker__fixed" aria-label="جدول ثابت قیمت‌ها">
           <span className="price-ticker__fixed-row price-ticker__fixed-row--head">
             <span>نام کالا</span><span>قیمت آنلاین</span><span>میزان تغییر</span>
