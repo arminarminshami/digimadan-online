@@ -47,6 +47,46 @@
   font-size: 0.74rem;
 }
 
+.price-ticker--board {
+  min-height: 58px;
+  padding: 14px 0;
+  background: #07110b;
+  border-top: 1px solid rgba(168, 223, 114, 0.18);
+  border-radius: 0 0 12px 12px;
+  box-shadow: inset 0 0 18px rgba(96, 170, 75, 0.13);
+}
+
+.price-ticker--board .price-ticker__track {
+  animation-duration: 42s;
+}
+
+.price-ticker--board .price-ticker__item {
+  gap: 8px;
+  padding-inline: 18px;
+  border-inline-end-color: rgba(168, 223, 114, 0.24);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.84rem;
+  letter-spacing: 0.01em;
+}
+
+.price-ticker--board .price-ticker__label,
+.price-ticker--board .price-ticker__unit {
+  color: #a9bd9a;
+}
+
+.price-ticker--board .price-ticker__value {
+  color: #b7e984;
+  text-shadow: 0 0 8px rgba(183, 233, 132, 0.45);
+}
+
+.price-ticker--board .price-ticker__change--up {
+  color: #d2f99b;
+}
+
+.price-ticker--board .price-ticker__change--down {
+  color: #ff9b85;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .price-ticker__track { animation: none; overflow-x: auto; }
 }

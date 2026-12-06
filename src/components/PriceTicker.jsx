@@ -6,7 +6,7 @@ import './PriceTicker.css'
 const DISPLAY_KEYS = ['ir_gold_24k', 'cu', 'xagusd', 'pb', 'zn', 'mn']
 const formatPrice = (value) => Number(value).toLocaleString('fa-IR', { maximumFractionDigits: 2 })
 
-export default function PriceTicker() {
+export default function PriceTicker({ variant = 'default' }) {
   const [items, setItems] = useState([])
 
   useEffect(() => {
@@ -24,7 +24,7 @@ export default function PriceTicker() {
   const renderItems = [...items, ...items]
 
   return (
-    <Link to="/prices" className="price-ticker" aria-label="مشاهده قیمت فلزات">
+    <Link to="/prices" className={`price-ticker${variant === 'board' ? ' price-ticker--board' : ''}`} aria-label="مشاهده قیمت فلزات">
       <span className="price-ticker__track">
         {renderItems.map((item, index) => {
           const value = item.price_values?.[0] || item.price_values || {}

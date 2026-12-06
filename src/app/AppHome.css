@@ -7,7 +7,7 @@
 
 .app-home__top {
   position: relative;
-  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 46px;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 16px 16px;
   background:
     radial-gradient(circle at 100% 0%, rgba(194, 112, 61, 0.32), transparent 55%),
     radial-gradient(circle at 0% 100%, rgba(92, 122, 82, 0.28), transparent 50%),
@@ -29,40 +29,57 @@
 }
 
 .app-home__price-board {
-  margin: 12px 14px 0;
+  margin: 14px 12px 0;
   overflow: hidden;
-  border: 1px solid rgba(194, 112, 61, 0.22);
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 4px 16px rgba(28, 27, 25, 0.08);
+  border: 2px solid #45413a;
+  border-radius: 14px;
+  background: #101513;
+  box-shadow: 0 7px 18px rgba(28, 27, 25, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .app-home__price-board-head {
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 8px 12px 5px;
-  color: #2b2925;
+  min-height: 58px;
+  padding: 10px 12px 8px;
+  color: #f6f3ec;
+  background: linear-gradient(180deg, #292b27, #1c201d);
+  border-bottom: 1px solid rgba(160, 205, 117, 0.26);
 }
 
 .app-home__price-board-head strong {
-  font-size: 0.84rem;
+  display: block;
+  font-size: clamp(0.83rem, 3.7vw, 1rem);
   font-weight: 900;
+  line-height: 1.5;
+}
+
+.app-home__price-board-head small {
+  display: block;
+  margin-top: 1px;
+  color: #a9bd9a;
+  font-size: 0.66rem;
+  font-weight: 700;
 }
 
 .app-home__price-board-dot {
-  width: 9px;
-  height: 9px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   flex: 0 0 auto;
   border-radius: 50%;
-  background: #2e8b7a;
-  box-shadow: 0 0 0 4px rgba(46, 139, 122, 0.12);
+  color: #a8df72;
+  background: rgba(168, 223, 114, 0.12);
+  box-shadow: 0 0 0 4px rgba(168, 223, 114, 0.08), 0 0 14px rgba(168, 223, 114, 0.22);
+  font-size: 0.9rem;
 }
 
 .app-home__price-board-link {
   margin-inline-start: auto;
-  color: #c2703d;
+  flex: 0 0 auto;
+  color: #b7e984;
   font-size: 0.7rem;
   font-weight: 800;
 }
@@ -223,7 +240,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-rows: repeat(3, minmax(86px, auto));
   gap: 10px;
-  padding: 52px 14px 14px;
+  padding: 14px 14px 14px;
 }
 
 /* ---------- کاشی‌ها (صفحه‌ی اصلی و خدمات) ---------- */
@@ -296,7 +313,7 @@
 /* گوشی‌های کم‌ارتفاع (مثل iPhone SE) */
 @media (max-height: 700px) {
   .app-home__top {
-    padding-bottom: 42px;
+    padding-bottom: 14px;
   }
   .app-home__search {
     height: 40px;
@@ -321,7 +338,7 @@
     bottom: -30px;
   }
   .app-home__grid {
-    padding-top: 42px;
+    padding-top: 14px;
   }
 }
 

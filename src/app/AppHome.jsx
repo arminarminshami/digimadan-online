@@ -85,26 +85,18 @@ export default function AppHome() {
           />
         </form>
 
-        {/* کارت اصلی: ثبت رایگان آگهی */}
-        <Link to="/app/post-ad" className="app-home__cta">
-          <span className="app-home__cta-icon">
-            <AppIcon name="plus" size={26} stroke={2.2} />
-          </span>
-          <span className="app-home__cta-text">
-            <b>ثبت رایگان آگهی</b>
-            <small>خرید و فروش مواد معدنی، معدن و ماشین‌آلات</small>
-          </span>
-          <AppIcon name="chevL" size={22} className="app-home__cta-arrow" />
-        </Link>
       </header>
 
       <section className="app-home__price-board" aria-label="تابلو قیمت‌های روزانه">
         <div className="app-home__price-board-head">
-          <span className="app-home__price-board-dot" aria-hidden="true" />
-          <strong>تابلو قیمت‌های روزانه</strong>
-          <Link to="/prices" className="app-home__price-board-link">مشاهده همه</Link>
+          <span className="app-home__price-board-dot" aria-hidden="true">●</span>
+          <div>
+            <strong>تابلو بورس مرجع قیمت مواد معدنی ایران</strong>
+            <small>آخرین قیمت‌های بازار · به‌روزرسانی خودکار</small>
+          </div>
+          <Link to="/prices" className="app-home__price-board-link">جزئیات</Link>
         </div>
-        <PriceTicker />
+        <PriceTicker variant="board" />
       </section>
 
       <section className="app-home__grid" aria-label="بخش‌های دیجی‌معدن">
