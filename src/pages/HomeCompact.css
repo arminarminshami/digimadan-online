@@ -8,6 +8,8 @@
 .home-bourse-board__head p { margin: 0; color: #a8bd9d; font-size: .75rem; }
 .home-bourse-board__head .section-link { color: #b7e984; }
 .home-bourse-board__live { color: #b7e984; font-size: .7rem; font-weight: 900; }
+.home-bourse-board__ore-link { display: inline-flex; align-items: center; justify-content: center; max-width: 230px; padding: 9px 13px; border: 1px solid #8bc95b; border-radius: 9px; background: #5b9f35; color: #fff; font-size: .72rem; font-weight: 800; line-height: 1.55; text-align: center; text-decoration: none; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); transition: background .18s ease, transform .18s ease; }
+.home-bourse-board__ore-link:hover { background: #73b94a; transform: translateY(-1px); }
 .home-bourse-board .price-ticker--board { border: 1px solid #414c43; border-radius: 14px; }
 
 .home-prices-compact {
@@ -125,6 +127,7 @@
   .home-bourse-board__head { align-items: flex-start; }
   .home-bourse-board__head h2 { font-size: .95rem; }
   .home-bourse-board__head p { font-size: .66rem; }
+  .home-bourse-board__ore-link { max-width: 175px; padding: 7px 9px; font-size: .63rem; }
   .home-price-table { font-size: .63rem; }
   .home-price-table th, .home-price-table td { padding: 6px 4px; }
   .home-price-table th:first-child, .home-price-table td:first-child { width: 18%; }

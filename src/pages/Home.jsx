@@ -74,7 +74,7 @@ export default function Home() {
         <div className="container">
           <div className="home-bourse-board__head">
             <div><span className="home-bourse-board__live">● زنده</span><h1>مرجع قیمت بازار معدن ایران</h1><p>دلار، طلا، سکه و فلزات معدنی در یک تابلوی کامل بورس</p></div>
-            <Link to="/prices" className="section-link">جزئیات ←</Link>
+            <Link to="/prices#ore-market-prices" className="home-bourse-board__ore-link">مشاهده قیمت خاک طلا و سایر مواد معدنی</Link>
           </div>
           <PriceTicker variant="board" />
         </div>
