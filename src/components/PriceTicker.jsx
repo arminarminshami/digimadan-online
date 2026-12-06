@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { getAllPrices } from '../services/priceService'
 import './PriceTicker.css'
 
-const DISPLAY_KEYS = ['cu', 'xagusd', 'pb', 'zn', 'mn']
+const DISPLAY_KEYS = ['ir_gold_24k', 'cu', 'xagusd', 'pb', 'zn', 'mn']
 const formatPrice = (value) => Number(value).toLocaleString('fa-IR', { maximumFractionDigits: 2 })
 
 export default function PriceTicker({ variant = 'default' }) {
