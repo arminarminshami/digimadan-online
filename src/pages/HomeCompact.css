@@ -2,14 +2,6 @@
    جدول قیمت‌های بازار در صفحه‌ی اصلی — فشرده و مینیمال
    (فقط داخل .home-prices-compact اثر دارد؛ صفحه‌ی «قیمت‌ها» تغییری نمی‌کند)
    ------------------------------------------------------------ */
-.home-bourse-board { padding: 18px 0 10px; background: linear-gradient(180deg, #171f19, #0f1511); color: #eff8e7; }
-.home-bourse-board__head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 10px; }
-.home-bourse-board__head h2 { margin: 3px 0 2px; font-size: 1.15rem; }
-.home-bourse-board__head p { margin: 0; color: #a8bd9d; font-size: .75rem; }
-.home-bourse-board__head .section-link { color: #b7e984; }
-.home-bourse-board__live { color: #b7e984; font-size: .7rem; font-weight: 900; }
-.home-bourse-board .price-ticker--board { border: 1px solid #414c43; border-radius: 14px; }
-
 .home-prices-compact {
   padding-top: 14px;
   padding-bottom: 14px;
@@ -121,10 +113,6 @@
 .home-prices-compact__note { margin: 5px 2px 0; color: var(--color-ink-soft); font-size: .64rem; line-height: 1.7; }
 
 @media (max-width: 560px) {
-  .home-bourse-board { padding-top: 14px; }
-  .home-bourse-board__head { align-items: flex-start; }
-  .home-bourse-board__head h2 { font-size: .95rem; }
-  .home-bourse-board__head p { font-size: .66rem; }
   .home-price-table { font-size: .63rem; }
   .home-price-table th, .home-price-table td { padding: 6px 4px; }
   .home-price-table th:first-child, .home-price-table td:first-child { width: 18%; }

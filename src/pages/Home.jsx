@@ -5,7 +5,6 @@ import { getActiveBanners } from '../services/bannerService'
 import LatestAdsPager from '../components/LatestAdsPager'
 import DepthSection from '../components/DepthSection'
 import GlobalSearchBar from '../components/GlobalSearchBar'
-import PriceTicker from '../components/PriceTicker'
 import { EmptyBlock } from '../components/StatusBlocks'
 import { AD_CATEGORIES } from '../lib/constants'
 import { useSeo, SITE_URL, SITE_NAME } from '../lib/useSeo'
@@ -205,18 +204,6 @@ export default function Home() {
           </div>
         </div>
       </DepthSection>
-
-      <div className="strata-seam" />
-
-      <section className="home-bourse-board" aria-label="مرجع قیمت بازار معدن ایران">
-        <div className="container">
-          <div className="home-bourse-board__head">
-            <div><span className="home-bourse-board__live">● زنده</span><h2>مرجع قیمت بازار معدن ایران</h2><p>دلار، طلا، سکه و فلزات معدنی در یک تابلوی کامل بورس</p></div>
-            <Link to="/prices" className="section-link">جزئیات ←</Link>
-          </div>
-          <PriceTicker variant="board" />
-        </div>
-      </section>
 
       {/* ویجت فشرده قیمت فلزات اصلی و خاک/کلوخه */}
       <DepthSection className="section home-prices-compact" depth={0.9}>
