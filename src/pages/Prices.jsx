@@ -7,7 +7,7 @@ import OreMarketTables from '../components/OreMarketTables'
 import { LoadingBlock } from '../components/StatusBlocks'
 import './Prices.css'
 
-const DISPLAY_KEYS = ['ir_gold_24k', 'cu', 'xagusd', 'pb', 'zn', 'mn']
+const DISPLAY_KEYS = ['usd', 'ir_gold_18k', 'ir_gold_24k', 'ir_coin_emami', 'ir_coin_half', 'ir_coin_quarter', 'cu', 'xagusd', 'pb', 'zn', 'mn']
 const GOLD_KEY = 'ir_gold_24k'
 const fmt = (n, d = 0) => Number(n).toLocaleString('fa-IR', { maximumFractionDigits: d })
 const getValue = (item) => item?.price_values?.[0] || item?.price_values || null
@@ -36,8 +36,8 @@ export default function Prices() {
 
   useSeo({
     title: 'قیمت مواد معدنی و خاک مواد معدنی در ایران',
-    description: 'تابلو قیمت آنلاین طلا، مس، نقره، سرب، روی و منگنز؛ جدول قیمت مرجع خاک و کلوخه مواد معدنی با عیار، واحد، تاریخ و منبع.',
-    keywords: 'قیمت مواد معدنی، قیمت خاک طلا، قیمت کلوخه طلا، قیمت خاک مس، قیمت خاک روی، قیمت منگنز، قیمت فلزات ایران',
+    description: 'تابلو قیمت آنلاین دلار، طلای ۱۸ و ۲۴ عیار، سکه تمام، نیم و ربع، مس، نقره، سرب، روی و منگنز؛ به‌همراه قیمت مرجع خاک و کلوخه مواد معدنی.',
+    keywords: 'قیمت دلار، قیمت طلای ۱۸ عیار، قیمت طلای ۲۴ عیار، قیمت سکه تمام، قیمت نیم سکه، قیمت ربع سکه، قیمت خاک مواد معدنی',
     path: '/prices',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -48,7 +48,7 @@ export default function Prices() {
       inLanguage: 'fa-IR',
       isAccessibleForFree: true,
       creator: { '@type': 'Organization', name: 'دیجی‌معدن', url: 'https://digimadan.com' },
-      variableMeasured: ['قیمت طلا', 'قیمت مس', 'قیمت نقره', 'قیمت سرب', 'قیمت روی', 'قیمت منگنز', 'قیمت خاک طلا'],
+      variableMeasured: ['قیمت دلار', 'قیمت طلای ۱۸ عیار', 'قیمت طلای ۲۴ عیار', 'قیمت سکه تمام', 'قیمت نیم سکه', 'قیمت ربع سکه', 'قیمت خاک مواد معدنی'],
       dateModified: oreMarket?.fetched_at || undefined,
     },
   })
@@ -86,8 +86,8 @@ export default function Prices() {
   if (loading) return <LoadingBlock label="در حال بارگذاری قیمت فلزات..." />
 
   return <div className="container prices-page">
-    <h1 className="section-title">تابلو قیمت مواد معدنی</h1>
-    <p className="prices-page__subtitle">قیمت‌های آنلاین و مرجع بازار برای فلزات و مواد معدنی؛ این ارقام تقریبی و راهنما هستند و قیمت قطعی خریدوفروش داخلی محسوب نمی‌شوند.</p>
+    <h1 className="section-title">تابلو قیمت دلار، طلا و سکه</h1>
+    <p className="prices-page__subtitle">قیمت دلار آزاد در بالای تابلو و پس از آن طلای ۱۸ و ۲۴ عیار، سکه تمام، نیم و ربع نمایش داده می‌شود. این ارقام تقریبی و راهنما هستند و قیمت قطعی خریدوفروش داخلی محسوب نمی‌شوند.</p>
     <MarketBoard items={items} />
     <div id="ore-market-prices"><OreMarketTables goldRows={oreMarket?.rows || []} goldObservedAt={oreMarket?.observed_at} /></div>
     {history.length > 1 && <section className="gold-chart" aria-label="نمودار قیمت طلا"><h2>روند قیمت طلای ۲۴ عیار (۳۰ روز اخیر)</h2><div dir="ltr"><ResponsiveContainer width="100%" height={240}><LineChart data={history}><CartesianGrid strokeDasharray="3 3" stroke="#34443b" /><XAxis dataKey="date" tick={{ fontSize: 11 }} /><YAxis domain={chartDomain} width={56} tickFormatter={(x) => fmt(x / 1e6, 1) + 'م'} /><Tooltip formatter={(x) => [fmt(x) + ' تومان', 'قیمت']} /><Line type="monotone" dataKey="value" stroke="#b7e984" strokeWidth={2.4} dot={false} isAnimationActive={false} /></LineChart></ResponsiveContainer></div></section>}

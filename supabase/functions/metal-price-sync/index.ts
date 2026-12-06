@@ -12,6 +12,12 @@ const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ?? ""
 const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY)
 
 const SOURCES = [
+  { key: "usd", slug: "price_dollar_rl", label: "دلار آزاد", unit: "تومان" },
+  { key: "ir_gold_18k", slug: "geram18", label: "طلای ۱۸ عیار", unit: "تومان / گرم" },
+  { key: "ir_gold_24k", slug: "geram24", label: "طلای ۲۴ عیار", unit: "تومان / گرم" },
+  { key: "ir_coin_emami", slug: "sekee", label: "سکه تمام", unit: "تومان" },
+  { key: "ir_coin_half", slug: "nim", label: "نیم سکه", unit: "تومان" },
+  { key: "ir_coin_quarter", slug: "rob", label: "ربع سکه", unit: "تومان" },
   { key: "cu", slug: "basemetal-copper", label: "مس", unit: "دلار / پوند" },
   { key: "xagusd", slug: "silver", label: "نقره", unit: "دلار / انس" },
   { key: "pb", slug: "basemetal-lead", label: "سرب", unit: "دلار / متریک‌تن" },
