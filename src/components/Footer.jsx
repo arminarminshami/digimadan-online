@@ -24,6 +24,11 @@ export default function Footer() {
           <div className="site-footer__heading">دسترسی سریع</div>
           <Link to="/">خانه</Link>
           <Link to="/ads">آگهی‌ها</Link>
+          <Link to="/prices">قیمت مواد معدنی</Link>
+          <Link to="/minerals">دسته‌بندی مواد معدنی</Link>
+          <Link to="/auctions">مزایده‌های معدنی</Link>
+          <Link to="/articles">مقالات تخصصی معدن</Link>
+          <Link to="/news">اخبار معدن</Link>
           <Link to="/about">درباره ما</Link>
           <Link to="/contact">تماس با ما</Link>
           <Link to="/install" className="site-footer__install-button">نصب اپلیکیشن موبایل</Link>

@@ -46,24 +46,27 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "دیجی‌معدن",
-        "alternateName": "DigiMadan",
-        "url": "https://digimadan.com",
-        "logo": "https://digimadan.com/logo.png",
-        "description": "بازار آنلاین آگهی‌های معدنی ایران برای خرید و فروش مواد معدنی، معادن و ماشین‌آلات معدنی.",
-        "areaServed": { "@type": "Country", "name": "ایران" },
-        "knowsAbout": [
-          "مواد معدنی",
-          "خاک طلا",
-          "سنگ آهن",
-          "مس",
-          "کائولن",
-          "فلورین",
-          "زغال‌سنگ",
-          "سنگ‌های تزئینی",
-          "ماشین‌آلات معدنی",
-          "قیمت فلزات"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://digimadan.com/#organization",
+            "name": "دیجی‌معدن",
+            "alternateName": "DigiMadan",
+            "url": "https://digimadan.com/",
+            "logo": "https://digimadan.com/logo.png",
+            "description": "بازار آنلاین آگهی‌های معدنی ایران برای خرید و فروش مواد معدنی، معادن و ماشین‌آلات معدنی.",
+            "areaServed": { "@type": "Country", "name": "ایران" },
+            "knowsAbout": ["مواد معدنی", "خاک طلا", "سنگ آهن", "مس", "کائولن", "فلورین", "زغال‌سنگ", "سنگ‌های تزئینی", "ماشین‌آلات معدنی", "قیمت فلزات"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://digimadan.com/#website",
+            "url": "https://digimadan.com/",
+            "name": "دیجی‌معدن",
+            "alternateName": "DigiMadan",
+            "publisher": { "@id": "https://digimadan.com/#organization" },
+            "inLanguage": "fa-IR"
+          }
         ]
       }
     </script>
