@@ -26,7 +26,7 @@ function recentlyDismissed(key) {
   }
 }
 
-// پیشنهاد نصب وب‌اپلیکیشن؛ فقط روی گوشی و وقتی هنوز نصب نشده
+// پیشنهاد نصب وب‌اپلیکیشن؛ روی موبایل پس از ورود نمایش داده می‌شود
 export default function InstallPrompt({ variant = 'user' }) {
   const admin = variant === 'admin'
   const dismissKey = admin ? DISMISS_KEY + '_admin' : DISMISS_KEY
@@ -42,7 +42,6 @@ export default function InstallPrompt({ variant = 'user' }) {
     function onBefore(e) {
       e.preventDefault()
       setDeferred(e)
-      timer = setTimeout(() => setVisible(true), 4000)
     }
     function onInstalled() {
       setVisible(false)
@@ -51,8 +50,9 @@ export default function InstallPrompt({ variant = 'user' }) {
     window.addEventListener('beforeinstallprompt', onBefore)
     window.addEventListener('appinstalled', onInstalled)
 
-    // آیفون رویداد نصب ندارد؛ راهنمای «افزودن به صفحه اصلی» نشان داده می‌شود
-    if (isIOS()) timer = setTimeout(() => setVisible(true), 4000)
+    // در بعضی مرورگرها beforeinstallprompt ارسال نمی‌شود؛ پنجره همچنان
+    // نمایش داده می‌شود و دکمه کاربر را به راهنمای کامل نصب می‌برد.
+    timer = setTimeout(() => setVisible(true), 1800)
 
     return () => {
       clearTimeout(timer)
@@ -71,7 +71,10 @@ export default function InstallPrompt({ variant = 'user' }) {
   }
 
   async function install() {
-    if (!deferred) return
+    if (!deferred) {
+      window.location.assign('/install')
+      return
+    }
     deferred.prompt()
     try {
       await deferred.userChoice
@@ -83,8 +86,6 @@ export default function InstallPrompt({ variant = 'user' }) {
   }
 
   if (!visible) return null
-  if (!deferred && !ios) return null
-
   return (
     <div className="install-prompt" role="dialog" aria-label={admin ? 'نصب اپلیکیشن مدیریت دیجی‌معدن' : 'نصب اپلیکیشن دیجی‌معدن'}>
       <img src={admin ? '/admin-icon-192.png' : '/icon-192.png'} alt="" className="install-prompt__icon" />
@@ -106,11 +107,9 @@ export default function InstallPrompt({ variant = 'user' }) {
           </span>
         )}
       </div>
-      {!ios && (
-        <button type="button" className="install-prompt__btn" onClick={install}>
-          نصب
-        </button>
-      )}
+      <button type="button" className="install-prompt__btn" onClick={install}>
+        {deferred ? 'نصب' : 'راهنمای نصب'}
+      </button>
       <button type="button" className="install-prompt__close" onClick={dismiss} aria-label="بستن">
         ×
       </button>
