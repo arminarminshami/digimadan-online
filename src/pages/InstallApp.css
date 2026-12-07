@@ -1,0 +1,41 @@
+.install-page {
+  min-height: 62vh;
+  display: grid;
+  place-items: center;
+  padding: 48px 20px 72px;
+  background: radial-gradient(circle at 50% 0%, rgba(183, 113, 55, 0.12), transparent 48%);
+}
+
+.install-page__card {
+  width: min(100%, 620px);
+  padding: clamp(28px, 6vw, 56px);
+  text-align: center;
+  border: 1px solid rgba(183, 113, 55, 0.28);
+  border-radius: 28px;
+  background: var(--color-white, #fff);
+  box-shadow: 0 20px 60px rgba(28, 27, 25, 0.12);
+}
+
+.install-page__icon-wrap {
+  width: 92px;
+  height: 92px;
+  margin: 0 auto 20px;
+  padding: 10px;
+  border-radius: 24px;
+  background: #1c1b19;
+  box-shadow: 0 10px 24px rgba(28, 27, 25, 0.2);
+}
+
+.install-page__icon { width: 100%; height: 100%; object-fit: contain; border-radius: 16px; }
+.install-page__eyebrow { color: var(--color-copper, #b77137); font-size: 0.9rem; font-weight: 800; }
+.install-page h1 { margin: 12px 0 16px; color: var(--color-charcoal, #1c1b19); font-size: clamp(1.55rem, 4vw, 2.25rem); line-height: 1.45; }
+.install-page__lead { margin: 0 auto 26px; max-width: 490px; color: #625e55; line-height: 2; }
+.install-page__button { width: min(100%, 390px); border: 0; border-radius: 14px; padding: 15px 22px; color: #fff; background: var(--color-copper, #b77137); font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 10px 20px rgba(183, 113, 55, 0.25); transition: transform .2s ease, filter .2s ease; }
+.install-page__button:hover { filter: brightness(1.08); transform: translateY(-2px); }
+.install-page__success { padding: 14px 18px; border-radius: 12px; color: #17633e; background: #e8f6ee; font-weight: 700; }
+.install-page__message, .install-page__hint { margin: 16px auto 0; max-width: 470px; color: #6d675d; font-size: 0.88rem; line-height: 1.9; }
+.install-page__guide { margin-top: 24px; padding: 18px; border-radius: 14px; text-align: right; color: #4d463d; background: #fbf4eb; line-height: 1.9; }
+.install-page__guide strong { color: var(--color-charcoal, #1c1b19); }
+.install-page__guide p { margin: 6px 0 0; }
+.install-page__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+.install-page__links a { color: var(--color-copper, #b77137); font-size: 0.9rem; font-weight: 700; }

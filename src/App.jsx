@@ -25,6 +25,7 @@ const Login = lazy(() => import('./pages/Login'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 const Links = lazy(() => import('./pages/Links'))
 const LabEquipment = lazy(() => import('./pages/LabEquipment'))
+const InstallApp = lazy(() => import('./pages/InstallApp'))
 
 const AdminLogin = lazy(() => import('./admin/pages/AdminLogin'))
 const AdminDashboard = lazy(() => import('./admin/pages/AdminDashboard'))
@@ -116,6 +117,7 @@ export default function App() {
         <Route path="/articles/:slug" element={<PublicLayout><ArticleDetail /></PublicLayout>} />
         <Route path="/contact" element={<PublicLayout><Contact /></PublicLayout>} />
         <Route path="/login" element={<PublicLayout><Login /></PublicLayout>} />
+        <Route path="/install" element={<PublicLayout><InstallApp /></PublicLayout>} />
 
         {/* Admin auth */}
         <Route path="/admin/login" element={<AdminLogin />} />
