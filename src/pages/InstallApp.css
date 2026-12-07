@@ -36,6 +36,10 @@
 .install-page__message, .install-page__hint { margin: 16px auto 0; max-width: 470px; color: #6d675d; font-size: 0.88rem; line-height: 1.9; }
 .install-page__guide { margin-top: 24px; padding: 18px; border-radius: 14px; text-align: right; color: #4d463d; background: #fbf4eb; line-height: 1.9; }
 .install-page__guide strong { color: var(--color-charcoal, #1c1b19); }
-.install-page__guide p { margin: 6px 0 0; }
+.install-page__guide ol { margin: 10px 0 0; padding-inline-start: 24px; }
+.install-page__guide li { margin: 9px 0; padding-inline-start: 3px; }
+.install-page__guide b { color: var(--color-charcoal, #1c1b19); direction: ltr; unicode-bidi: embed; }
+.install-page__step-icon { display: inline-flex; width: 25px; height: 25px; align-items: center; justify-content: center; margin: 0 5px; vertical-align: middle; border-radius: 7px; color: var(--color-copper, #b77137); background: rgba(183, 113, 55, 0.12); }
+.install-page__step-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .install-page__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
 .install-page__links a { color: var(--color-copper, #b77137); font-size: 0.9rem; font-weight: 700; }

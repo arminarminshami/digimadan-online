@@ -86,7 +86,23 @@ export default function InstallApp() {
         {ios && !installed && (
           <div className="install-page__guide">
             <strong>راهنمای نصب در آیفون</strong>
-            <p>در Safari روی دکمه اشتراک‌گذاری بزنید، سپس «افزودن به صفحه اصلی» را انتخاب کنید و در پایان «افزودن» را بزنید.</p>
+            <ol>
+              <li>
+                در مرورگر <b>Safari</b>، پایین صفحه روی علامت اشتراک‌گذاری
+                <span className="install-page__step-icon" aria-label="Share">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M8 8l4-4 4 4M6 12v7a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-7" /></svg>
+                </span>
+                بزنید.
+              </li>
+              <li>
+                در فهرست بازشده، گزینه <b>Add to Home Screen</b> (افزودن به صفحه اصلی)
+                <span className="install-page__step-icon" aria-label="Add to Home Screen">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" /></svg>
+                </span>
+                را انتخاب کنید.
+              </li>
+              <li>بالای صفحه روی <b>Add</b> (افزودن) بزنید تا آیکون دیجی‌معدن روی صفحه اصلی گوشی قرار بگیرد.</li>
+            </ol>
           </div>
         )}
 
