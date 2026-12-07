@@ -26,6 +26,26 @@
   color: var(--color-copper);
 }
 
+.site-footer__install-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  margin-top: 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #c2703d;
+  color: #fff !important;
+  font-weight: 800;
+  box-shadow: 0 6px 16px rgba(194, 112, 61, 0.24);
+}
+
+.site-footer__install-button:hover {
+  background: #d17b45;
+  color: #fff !important;
+  transform: translateY(-1px);
+}
+
 .site-footer__address {
   color: #A8A395;
   font-size: 0.85rem;

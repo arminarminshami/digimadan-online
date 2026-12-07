@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react'
 import './InstallPrompt.css'
 
-const DISMISS_KEY = 'dm_install_dismissed_at'
-const DISMISS_DAYS = 14
-
 function isStandalone() {
   return (
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
@@ -17,25 +14,15 @@ function isIOS() {
   return /iPhone|iPad|iPod/.test(ua) || iPadOS
 }
 
-function recentlyDismissed(key) {
-  try {
-    const t = Number(localStorage.getItem(key) || 0)
-    return t && Date.now() - t < DISMISS_DAYS * 86400e3
-  } catch {
-    return false
-  }
-}
-
 // پیشنهاد نصب وب‌اپلیکیشن؛ روی موبایل پس از ورود نمایش داده می‌شود
 export default function InstallPrompt({ variant = 'user' }) {
   const admin = variant === 'admin'
-  const dismissKey = admin ? DISMISS_KEY + '_admin' : DISMISS_KEY
   const [deferred, setDeferred] = useState(null) // رویداد نصب اندروید/کروم
   const [visible, setVisible] = useState(false)
   const ios = typeof window !== 'undefined' && isIOS()
 
   useEffect(() => {
-    if (isStandalone() || recentlyDismissed(dismissKey)) return undefined
+    if (isStandalone()) return undefined
     if (!window.matchMedia('(max-width: 820px)').matches) return undefined
 
     let timer
@@ -63,11 +50,6 @@ export default function InstallPrompt({ variant = 'user' }) {
 
   function dismiss() {
     setVisible(false)
-    try {
-      localStorage.setItem(dismissKey, String(Date.now()))
-    } catch {
-      /* بدون ذخیره‌سازی هم مشکلی نیست */
-    }
   }
 
   async function install() {

@@ -26,7 +26,7 @@ export default function Footer() {
           <Link to="/ads">آگهی‌ها</Link>
           <Link to="/about">درباره ما</Link>
           <Link to="/contact">تماس با ما</Link>
-          <Link to="/install">نصب اپلیکیشن دیجی‌معدن</Link>
+          <Link to="/install" className="site-footer__install-button">نصب اپلیکیشن موبایل</Link>
         </div>
 
         <div className="site-footer__col">
