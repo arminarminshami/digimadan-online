@@ -6,7 +6,6 @@ import './PriceTicker.css'
 const DISPLAY_KEYS = ['ir_gold_24k', 'cu', 'xagusd', 'pb', 'zn', 'mn']
 const BOARD_KEYS = ['usd', 'ir_gold_18k', 'ir_gold_24k', 'ir_coin_emami', 'ir_coin_half', 'ir_coin_quarter', 'cu', 'xagusd', 'pb', 'zn', 'mn']
 const formatPrice = (value) => Number(value).toLocaleString('fa-IR', { maximumFractionDigits: 2 })
-const formatDisplayPrice = (item, value) => item.unit?.includes('دلار') ? `$${formatPrice(value)}` : formatPrice(value)
 
 export default function PriceTicker({ variant = 'default' }) {
   const [items, setItems] = useState([])
@@ -34,7 +33,7 @@ export default function PriceTicker({ variant = 'default' }) {
     return (
       <span className="price-ticker__item" key={`${item.key}-${index}`}>
         <span className="price-ticker__label">{item.label_fa}</span>
-        <span className="price-ticker__value">{formatDisplayPrice(item, price)}</span>
+        <span className="price-ticker__value">{formatPrice(price)}</span>
         <span className="price-ticker__unit">{item.unit}</span>
         {change != null && <span className={`price-ticker__change ${change >= 0 ? 'price-ticker__change--up' : 'price-ticker__change--down'}`}>
           {change >= 0 ? '▲' : '▼'} {formatPrice(Math.abs(change))}٪
@@ -60,7 +59,7 @@ export default function PriceTicker({ variant = 'default' }) {
             return (
               <span className="price-ticker__fixed-row" key={`fixed-${item.key}-${index}`}>
                 <span className="price-ticker__fixed-name">{item.label_fa}</span>
-                <span className="price-ticker__fixed-price">{formatDisplayPrice(item, price)} <small>{item.unit}</small></span>
+                <span className="price-ticker__fixed-price">{formatPrice(price)} <small>{item.unit}</small></span>
                 <span className={`price-ticker__fixed-change ${change == null ? '' : isUp ? 'is-up' : 'is-down'}`}>
                   {change == null ? '—' : `${isUp ? '▲' : '▼'} ${formatPrice(Math.abs(change))}٪`}
                 </span>

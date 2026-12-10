@@ -48,7 +48,7 @@ const SOURCES = [
   { key: "xagusd", slug: "silver", label: "نقره", unit: "دلار / انس", scale: 1 },
   { key: "xptusd", slug: "platinum", label: "پلاتین", unit: "دلار / انس", scale: 1 },
   { key: "xpdusd", slug: "palladium", label: "پالادیوم", unit: "دلار / انس", scale: 1 },
-  { key: "cu", slug: "basemetal-copper", label: "مس", unit: "دلار / پوند", scale: 1 },
+  { key: "cu", slug: "basemetal-copper", label: "مس", unit: "دلار", scale: 1 },
   { key: "al", slug: "basemetal-aluminum", label: "آلومینیوم", unit: "دلار / متریک‌تن", scale: 1 },
   { key: "pb", slug: "basemetal-lead", label: "سرب", unit: "دلار / متریک‌تن", scale: 1 },
   { key: "zn", slug: "basemetal-zinc", label: "روی", unit: "دلار / متریک‌تن", scale: 1 },
