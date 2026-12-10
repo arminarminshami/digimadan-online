@@ -393,6 +393,21 @@ export async function onRequest(context) {
   const url = new URL(request.url)
   const SITE_URL = (env.VITE_SITE_URL || url.origin).replace(/\/$/, '')
 
+  // اگر asset هش‌شده‌ای واقعاً وجود نداشته باشد، fallback عمومی SPA نباید
+  // index.html را با کد ۲۰۰ به‌عنوان JavaScript/CSS برگرداند؛ این حالت در
+  // گوشی‌هایی با cache قدیمی باعث خطای parse و صفحهٔ سفید می‌شود.
+  if (url.pathname.startsWith('/assets/')) {
+    const response = await next()
+    const contentType = response.headers.get('content-type') || ''
+    if (response.status === 200 && contentType.includes('text/html')) {
+      return new Response('Asset not found', {
+        status: 404,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' },
+      })
+    }
+    return response
+  }
+
   // ۱) نقشه‌ی سایت
   if (url.pathname === '/sitemap.xml') {
     try {

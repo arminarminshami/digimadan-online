@@ -11,7 +11,13 @@ const STATIC_CACHE = `${VERSION}-static`
 const SHELL = ['/offline.html', '/icon-192.png', '/icon-512.png']
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(STATIC_CACHE).then((c) => c.addAll(SHELL)))
+  event.waitUntil(
+    caches
+      .open(STATIC_CACHE)
+      .then((c) => c.addAll(SHELL))
+      // نسخهٔ تازه نباید تا بسته‌شدن همهٔ تب‌های قدیمی منتظر بماند.
+      .then(() => self.skipWaiting())
+  )
 })
 
 // نسخه‌ی تازه منتظر می‌ماند تا کاربر در پنجره‌ی «به‌روزرسانی» تأیید کند
