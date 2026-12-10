@@ -60,12 +60,13 @@ function Table({ rows, goldRows }) {
 export default function OreMarketTables({ goldRows = [], goldObservedAt }) {
   return <section className="ore-markets" aria-label="قیمت خاک و کلوخه فلزات در بازار ایران">
     <header className="ore-markets__head"><div><h2>قیمت خاک مواد معدنی</h2><p>قیمت‌های مرجع خاک و کلوخه مواد معدنی در جدول‌های زیر نمایش داده می‌شوند.</p></div><span className="ore-markets__notice">قیمت قطعی همه معاملات نیست</span></header>
+    <div className="ore-markets__tolerance"><strong>تلرانس پیشنهادی معامله: ۱۰ تا ۲۰٪</strong><span>به‌دلیل تفاوت عیار، رطوبت، ناخالصی، میزان بازیابی، هزینه فرآوری، باربری، محل تحویل و شرایط پرداخت.</span></div>
     <div className="ore-markets__grid">{ORE_MARKET_TABLES.map((table) => <article className={`ore-table-card ore-table-card--${table.tone || 'default'}`} key={table.key}>
       <div className="ore-table-card__top"><div><h3>{table.title}</h3><p>{table.material}</p></div><span>{table.status}</span></div>
       <p className="ore-table-card__description">{table.description}</p>
       <Table rows={table.rows} goldRows={table.key === 'gold' ? goldRows : null} />
       <footer><span>{table.key === 'gold' && goldObservedAt ? `آخرین بروزرسانی: ${goldObservedAt}` : table.date}</span></footer>
     </article>)}</div>
-    <p className="ore-markets__footnote">برای معامله واقعی، آنالیز مستقل عیار، رطوبت، ناخالصی، تناژ، محل تحویل و شرایط پرداخت لازم است. قیمت آگهی یا قیمت پایه را به‌عنوان رسید معامله قطعی تلقی نکنید.</p>
+    <p className="ore-markets__footnote">این اعداد قیمت مرجع یا پایه هستند، نه نرخ قطعی همه معاملات. برای قیمت نهایی، آنالیز مستقل و توافق خریدار و فروشنده لازم است.</p>
   </section>
 }

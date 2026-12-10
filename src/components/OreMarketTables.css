@@ -3,6 +3,8 @@
 .ore-markets__head h2 { margin: 0 0 8px; color: #eff8e7; font-size: 1.15rem; }
 .ore-markets__head p, .ore-table-card__description { margin: 0; color: #a8bd9d; line-height: 1.9; font-size: .82rem; }
 .ore-markets__notice, .ore-table-card__top > span { flex: 0 0 auto; padding: 6px 10px; border-radius: 999px; background: rgba(239, 141, 131, .12); color: #ef8d83; font-size: .7rem; font-weight: 800; }
+.ore-markets__tolerance { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 0 0 16px; padding: 11px 13px; border: 1px solid rgba(238, 191, 91, .42); border-radius: 12px; background: rgba(238, 191, 91, .09); color: #f2d998; font-size: .76rem; line-height: 1.9; }
+.ore-markets__tolerance strong { color: #ffe6a6; }
 .ore-markets__grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .ore-table-card { min-width: 0; padding: 14px; border: 1px solid #39483d; border-radius: 12px; background: #17221b; box-shadow: inset 0 0 0 1px rgba(183, 233, 132, .06); }
 .ore-table-card--gold { border-color: #839b55; background: linear-gradient(145deg, #1c2a1e, #17221b); }
