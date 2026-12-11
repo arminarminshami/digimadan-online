@@ -75,17 +75,30 @@ export default function InstallApp() {
 
         <div className="install-page__video-wrap">
           <h2>فیلم آموزشی نصب اپلیکیشن</h2>
-          <video
-            className="install-page__video"
-            controls
-            playsInline
-            preload="metadata"
-            poster="/icon-512.png"
-            aria-label="فیلم آموزشی نصب اپلیکیشن دیجی‌معدن برای اندروید و آیفون"
-          >
-            <source src="/digimadan-install-app-tutorial.mp4" type="video/mp4" />
-            مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-          </video>
+          <div className="install-page__videos">
+            <div className="install-page__video-card">
+              <div className="install-page__video-title">
+                <img src="/android-install-badge.png" alt="لوگوی اندروید" />
+                <strong>اندروید</strong>
+              </div>
+              <video className="install-page__video" controls playsInline preload="metadata" poster="/icon-512.png" aria-label="فیلم آموزشی نصب اپلیکیشن دیجی‌معدن در اندروید">
+                <source src="/digimadan-install-android.mp4" type="video/mp4" />
+                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+              </video>
+              <p>فیلم آموزشی نصب در اندروید</p>
+            </div>
+            <div className="install-page__video-card">
+              <div className="install-page__video-title">
+                <img src="/iphone-install-badge.png" alt="لوگوی اپل" />
+                <strong>آیفون</strong>
+              </div>
+              <video className="install-page__video" controls playsInline preload="metadata" poster="/icon-512.png" aria-label="فیلم آموزشی نصب اپلیکیشن دیجی‌معدن در آیفون">
+                <source src="/digimadan-install-iphone.mp4" type="video/mp4" />
+                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+              </video>
+              <p>فیلم آموزشی نصب در آیفون</p>
+            </div>
+          </div>
         </div>
 
         {installed ? (
