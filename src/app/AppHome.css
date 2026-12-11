@@ -1,8 +1,9 @@
-/* ---------- صفحه‌ی اصلی اپلیکیشن: بدون اسکرول، هر آیکون یک بخش ---------- */
+/* ---------- صفحه‌ی اصلی اپلیکیشن: محتوای کامل با اسکرول عمودی ---------- */
 .app-home {
   display: flex;
   flex-direction: column;
   min-height: calc(100dvh - var(--app-tab-h) - env(safe-area-inset-bottom, 0px));
+  padding-bottom: 12px;
 }
 
 .app-home__top {

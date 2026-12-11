@@ -12,12 +12,16 @@ html.app-mode,
 html.app-mode body {
   overscroll-behavior-y: none;
   overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100%;
   -webkit-tap-highlight-color: transparent;
   -webkit-text-size-adjust: 100%;
+  touch-action: pan-y;
 }
 
 html.app-mode body {
   background: #e7e2d6;
+  height: auto;
 }
 
 .app-frame {
@@ -27,6 +31,7 @@ html.app-mode body {
   margin: 0 auto;
   min-height: 100dvh;
   overflow-x: hidden;
+  overflow-y: visible;
   background: var(--color-bg, #f6f3ec);
   padding-bottom: calc(var(--app-tab-h) + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 0 40px rgba(0, 0, 0, 0.12);
@@ -35,6 +40,8 @@ html.app-mode body {
 .app-page {
   min-width: 0;
   overflow-x: hidden;
+  overflow-y: visible;
+  min-height: calc(100dvh - var(--app-tab-h) - env(safe-area-inset-bottom, 0px));
   animation: app-page-in 0.24s ease backwards;
 }
 
