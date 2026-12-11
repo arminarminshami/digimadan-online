@@ -30,6 +30,9 @@
 .install-page__eyebrow { color: var(--color-copper, #b77137); font-size: 0.9rem; font-weight: 800; }
 .install-page h1 { margin: 12px 0 16px; color: var(--color-charcoal, #1c1b19); font-size: clamp(1.55rem, 4vw, 2.25rem); line-height: 1.45; }
 .install-page__lead { margin: 0 auto 26px; max-width: 490px; color: #625e55; line-height: 2; }
+.install-page__video-wrap { margin: 0 auto 26px; padding: 16px; border: 1px solid rgba(183, 113, 55, 0.22); border-radius: 20px; background: #fbf4eb; }
+.install-page__video-wrap h2 { margin: 0 0 12px; color: var(--color-charcoal, #1c1b19); font-size: 1rem; }
+.install-page__video { display: block; width: min(100%, 330px); max-height: 540px; margin: 0 auto; border-radius: 14px; background: #1c1b19; box-shadow: 0 12px 28px rgba(28, 27, 25, 0.16); }
 .install-page__button { width: min(100%, 390px); border: 0; border-radius: 14px; padding: 15px 22px; color: #fff; background: var(--color-copper, #b77137); font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 10px 20px rgba(183, 113, 55, 0.25); transition: transform .2s ease, filter .2s ease; }
 .install-page__button:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .install-page__success { padding: 14px 18px; border-radius: 12px; color: #17633e; background: #e8f6ee; font-weight: 700; }

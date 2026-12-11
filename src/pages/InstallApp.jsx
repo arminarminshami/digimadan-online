@@ -73,6 +73,21 @@ export default function InstallApp() {
           با نصب اپلیکیشن، آگهی‌های معدنی، قیمت‌های بازار و خدمات دیجی‌معدن را سریع‌تر و مثل یک برنامه از صفحه اصلی گوشی باز کنید.
         </p>
 
+        <div className="install-page__video-wrap">
+          <h2>فیلم آموزشی نصب اپلیکیشن</h2>
+          <video
+            className="install-page__video"
+            controls
+            playsInline
+            preload="metadata"
+            poster="/icon-512.png"
+            aria-label="فیلم آموزشی نصب اپلیکیشن دیجی‌معدن برای اندروید و آیفون"
+          >
+            <source src="/digimadan-install-app-tutorial.mp4" type="video/mp4" />
+            مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+          </video>
+        </div>
+
         {installed ? (
           <div className="install-page__success" role="status">اپلیکیشن روی این دستگاه نصب شده است.</div>
         ) : (
