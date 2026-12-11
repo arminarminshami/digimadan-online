@@ -6,6 +6,9 @@
 .ig-item__info{min-width:0}
 .ig-item__title{font-weight:700;line-height:1.7}
 .ig-item__meta{font-size:13px;opacity:.75;margin-top:4px}
-.ig-item__preview{margin-top:14px;display:flex;justify-content:center}
-.ig-item__preview img{width:100%;max-width:360px;border-radius:12px;border:1px solid rgba(128,128,128,.25)}
+.ig-item__preview{margin-top:14px;overflow-x:auto;padding-bottom:4px}
+.ig-item__slides{display:flex;justify-content:center;gap:12px;direction:ltr}
+.ig-item__slide{margin:0;width:min(46%,360px);min-width:180px;text-align:center}
+.ig-item__slide img{display:block;width:100%;border-radius:12px;border:1px solid rgba(128,128,128,.25);background:#f5efe5}
+.ig-item__slide figcaption{font-size:12px;opacity:.7;margin-top:5px}
 .ig-item__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}

@@ -31,7 +31,7 @@ export default function AdminInstagram() {
   const [error, setError] = useState(null)
   const [toast, setToast] = useState(null)
   const [onlyPending, setOnlyPending] = useState(true)
-  const [made, setMade] = useState({}) // { [adId]: { url, caption } }
+  const [made, setMade] = useState({}) // { [adId]: { urls: string[], caption } }
   const [busy, setBusy] = useState({}) // { [adId]: 'make' | 'mark' }
 
   async function load() {
@@ -39,9 +39,9 @@ export default function AdminInstagram() {
     setError(null)
     try {
       const [adsRes, postsRes] = await Promise.all([
-        supabase
+          supabase
           .from('ads')
-          .select('id,title,images,status,ad_type,created_at')
+          .select('id,title,images,status,ad_type,created_at,category,province,mineral_type,base_price,tonnage,ore_grade,description')
           .in('status', ['published', 'live'])
           .order('created_at', { ascending: false })
           .limit(60),
@@ -68,8 +68,11 @@ export default function AdminInstagram() {
     setBusyFor(ad.id, 'make')
     try {
       const res = await invokeFn('instagram-publish', { kind: 'preview', refId: ad.id }, 'ساخت کارت با خطا مواجه شد.')
-      if (!res?.url) throw new Error('ساخت کارت ناموفق بود.')
-      setMade((m) => ({ ...m, [ad.id]: { url: res.url, caption: res.caption || '' } }))
+      const urls = [...(Array.isArray(res?.urls) ? res.urls : []), res?.url, res?.url2]
+        .filter(Boolean)
+        .filter((url, index, all) => all.indexOf(url) === index)
+      if (urls.length < 2) throw new Error('ساخت دو اسلاید کاروسل ناموفق بود.')
+      setMade((m) => ({ ...m, [ad.id]: { urls, caption: res.caption || '' } }))
     } catch (err) {
       setToast({ type: 'error', message: err.message || 'ساخت کارت با خطا مواجه شد.' })
     } finally {
@@ -85,26 +88,33 @@ export default function AdminInstagram() {
   }
 
   // روی گوشی منوی اشتراک‌گذاری باز می‌شود (ذخیره در گالری یا ارسال مستقیم به اینستاگرام)
-  async function saveImage(ad) {
-    const url = made[ad.id]?.url
-    if (!url) return
+  async function saveImages(ad) {
+    const urls = made[ad.id]?.urls || []
+    if (!urls.length) return
     try {
-      const blob = await (await fetch(url)).blob()
-      const file = new File([blob], `digimadan-${ad.id.slice(0, 8)}.jpg`, { type: 'image/jpeg' })
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ files: [file] })
+      const files = await Promise.all(urls.map(async (url, index) => {
+        const blob = await (await fetch(url)).blob()
+        return new File([blob], `digimadan-${ad.id.slice(0, 8)}-${index + 1}.jpg`, { type: 'image/jpeg' })
+      }))
+      if (navigator.canShare && navigator.canShare({ files })) {
+        await navigator.share({ files, title: 'پست اینستاگرام دیجی‌معدن' })
         return
       }
-      const a = document.createElement('a')
-      a.href = URL.createObjectURL(blob)
-      a.download = file.name
-      document.body.appendChild(a)
-      a.click()
-      a.remove()
-      setTimeout(() => URL.revokeObjectURL(a.href), 4000)
+      for (const file of files) {
+        const href = URL.createObjectURL(file)
+        const a = document.createElement('a')
+        a.href = href
+        a.download = file.name
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        setTimeout(() => URL.revokeObjectURL(href), 4000)
+        await new Promise((resolve) => setTimeout(resolve, 250))
+      }
     } catch (err) {
       if (err?.name === 'AbortError') return // کاربر منوی اشتراک را بست
-      window.open(url, '_blank', 'noopener') // آخرین راه: باز کردن تصویر و نگه‌داشتن انگشت برای ذخیره
+      const first = urls[0]
+      if (first) window.open(first, '_blank', 'noopener') // آخرین راه: باز کردن تصویر و نگه‌داشتن انگشت برای ذخیره
     }
   }
 
@@ -179,7 +189,14 @@ export default function AdminInstagram() {
 
             {m && (
               <div className="ig-item__preview">
-                <img src={m.url} alt="کارت اینستاگرام" />
+                <div className="ig-item__slides">
+                  {m.urls.map((url, index) => (
+                    <figure key={url} className="ig-item__slide">
+                      <img src={url} alt={`اسلاید ${index + 1} کاروسل اینستاگرام`} />
+                      <figcaption>اسلاید {index + 1}</figcaption>
+                    </figure>
+                  ))}
+                </div>
               </div>
             )}
 
@@ -189,7 +206,7 @@ export default function AdminInstagram() {
               </button>
               {m && (
                 <>
-                  <button className="btn btn-outline btn-sm" onClick={() => saveImage(ad)}>ذخیره تصویر</button>
+                  <button className="btn btn-outline btn-sm" onClick={() => saveImages(ad)}>ذخیره دو تصویر</button>
                   <button className="btn btn-outline btn-sm" onClick={() => copyCaption(ad)}>کپی کپشن</button>
                 </>
               )}
