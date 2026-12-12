@@ -15,6 +15,49 @@ function isIOS() {
   return /iPhone|iPad|iPod/.test(ua) || iPadOS
 }
 
+const fa = ['۱', '۲', '۳']
+
+const GUIDES = [
+  {
+    key: 'android',
+    title: 'راهنمای نصب در اندروید',
+    logo: '/android-install-badge.png',
+    logoAlt: 'لوگوی اندروید',
+    groups: [
+      {
+        steps: [
+          ['android-1', 'سایت digimadan.com را در گوشی باز کنید. در کادر «اپلیکیشن دیجی‌معدن» پایین صفحه، دکمه «نصب» را بزنید.'],
+          ['android-2', 'در پنجره «نصب برنامه» که باز می‌شود، دوباره «نصب» را بزنید. اگر «لغو» را بزنید، نصب انجام نمی‌شود.'],
+          ['android-3', 'در پنجره «به صفحه اصلی اضافه شود؟» دکمه «افزودن» را بزنید تا آیکون دیجی‌معدن روی گوشی قرار بگیرد.'],
+        ],
+      },
+      {
+        heading: 'اگر با دکمه «نصب» برنامه نصب نشد',
+        steps: [
+          ['android-menu-1', 'سایت را در مرورگر Google Chrome باز کنید و روی سه نقطه یا سه خط مرورگر بزنید. منظور منوی خود مرورگر است، نه منوی داخل سایت.'],
+          ['android-menu-2', 'در منوی باز شده، «نصب و ایجاد میان‌بر» را انتخاب کنید. در بعضی گوشی‌ها نام این گزینه «افزودن به صفحه اصلی» است.'],
+          ['android-menu-3', 'در آخر «افزودن» (یا «نصب») را بزنید. آیکون دیجی‌معدن به صفحه اصلی گوشی اضافه می‌شود.'],
+        ],
+      },
+    ],
+  },
+  {
+    key: 'iphone',
+    title: 'راهنمای نصب در آیفون',
+    logo: '/iphone-install-badge.png',
+    logoAlt: 'لوگوی اپل',
+    groups: [
+      {
+        steps: [
+          ['iphone-1', 'سایت digimadan.com را در مرورگر Safari باز کنید و دکمه اشتراک‌گذاری پایین صفحه را بزنید. اگر آن را نمی‌بینید، اول دکمه ⋯ را بزنید.'],
+          ['iphone-2', 'در منوی باز شده، گزینه Add to Home Screen (افزودن به صفحه اصلی) را بزنید. اگر آن را نمی‌بینید، منو را به بالا بکشید.'],
+          ['iphone-3', 'مطمئن شوید Open as Web App روشن است و در آخر دکمه Add را بزنید.'],
+        ],
+      },
+    ],
+  },
+]
+
 export default function InstallApp() {
   const [deferredPrompt, setDeferredPrompt] = useState(null)
   const [installed, setInstalled] = useState(false)
@@ -73,33 +116,32 @@ export default function InstallApp() {
           با نصب اپلیکیشن، آگهی‌های معدنی، قیمت‌های بازار و خدمات دیجی‌معدن را سریع‌تر و مثل یک برنامه از صفحه اصلی گوشی باز کنید.
         </p>
 
-        <div className="install-page__video-wrap">
-          <h2>فیلم آموزشی نصب اپلیکیشن</h2>
-          <div className="install-page__videos">
-            <div className="install-page__video-card">
-              <div className="install-page__video-title">
-                <img src="/android-install-badge.png" alt="لوگوی اندروید" />
-                <strong>اندروید</strong>
+        {GUIDES.map((guide) => (
+          <div key={guide.key} className="install-page__steps">
+            <h2>
+              <img src={guide.logo} alt={guide.logoAlt} />
+              {guide.title}
+            </h2>
+            {guide.groups.map((group) => (
+              <div key={group.steps[0][0]}>
+                {group.heading && <h3>{group.heading}</h3>}
+                <ol>
+                  {group.steps.map(([file, text], index) => (
+                    <li key={file}>
+                      <figure>
+                        <img src={`/install-guide/${file}.webp`} alt={`${guide.title}، مرحله ${fa[index]}`} width="720" height="1280" loading="lazy" />
+                        <figcaption>
+                          <span aria-hidden="true">{fa[index]}</span>
+                          <p>{text}</p>
+                        </figcaption>
+                      </figure>
+                    </li>
+                  ))}
+                </ol>
               </div>
-              <video className="install-page__video" controls playsInline preload="metadata" poster="/icon-512.png" aria-label="فیلم آموزشی نصب اپلیکیشن دیجی‌معدن در اندروید">
-                <source src="/digimadan-install-android.mp4" type="video/mp4" />
-                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-              </video>
-              <p>فیلم آموزشی نصب در اندروید</p>
-            </div>
-            <div className="install-page__video-card">
-              <div className="install-page__video-title">
-                <img src="/iphone-install-badge.png" alt="لوگوی اپل" />
-                <strong>آیفون</strong>
-              </div>
-              <video className="install-page__video" controls playsInline preload="metadata" poster="/icon-512.png" aria-label="فیلم آموزشی نصب اپلیکیشن دیجی‌معدن در آیفون">
-                <source src="/digimadan-install-iphone.mp4" type="video/mp4" />
-                مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
-              </video>
-              <p>فیلم آموزشی نصب در آیفون</p>
-            </div>
+            ))}
           </div>
-        </div>
+        ))}
 
         {installed ? (
           <div className="install-page__success" role="status">اپلیکیشن روی این دستگاه نصب شده است.</div>

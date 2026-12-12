@@ -30,14 +30,6 @@
 .install-page__eyebrow { color: var(--color-copper, #b77137); font-size: 0.9rem; font-weight: 800; }
 .install-page h1 { margin: 12px 0 16px; color: var(--color-charcoal, #1c1b19); font-size: clamp(1.55rem, 4vw, 2.25rem); line-height: 1.45; }
 .install-page__lead { margin: 0 auto 26px; max-width: 490px; color: #625e55; line-height: 2; }
-.install-page__video-wrap { margin: 0 auto 26px; padding: 16px; border: 1px solid rgba(183, 113, 55, 0.22); border-radius: 20px; background: #fbf4eb; }
-.install-page__video-wrap h2 { margin: 0 0 12px; color: var(--color-charcoal, #1c1b19); font-size: 1rem; }
-.install-page__videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-.install-page__video-card { min-width: 0; padding: 10px; border-radius: 16px; background: #fff; }
-.install-page__video-title { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 9px; color: var(--color-charcoal, #1c1b19); font-size: .95rem; }
-.install-page__video-title img { width: 30px; height: 30px; object-fit: contain; border-radius: 50%; }
-.install-page__video { display: block; width: 100%; max-height: 360px; margin: 0 auto; border-radius: 12px; background: #1c1b19; box-shadow: 0 12px 28px rgba(28, 27, 25, 0.16); }
-.install-page__video-card p { margin: 9px 0 0; color: var(--color-copper, #b77137); font-size: .82rem; font-weight: 800; }
 .install-page__button { width: min(100%, 390px); border: 0; border-radius: 14px; padding: 15px 22px; color: #fff; background: var(--color-copper, #b77137); font: inherit; font-weight: 800; cursor: pointer; box-shadow: 0 10px 20px rgba(183, 113, 55, 0.25); transition: transform .2s ease, filter .2s ease; }
 .install-page__button:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .install-page__success { padding: 14px 18px; border-radius: 12px; color: #17633e; background: #e8f6ee; font-weight: 700; }
@@ -52,7 +44,14 @@
 .install-page__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
 .install-page__links a { color: var(--color-copper, #b77137); font-size: 0.9rem; font-weight: 700; }
 
-@media (max-width: 520px) {
-  .install-page__videos { grid-template-columns: 1fr; }
-  .install-page__video { max-height: 540px; }
-}
+
+.install-page__steps { margin: 0 0 30px; padding-top: 24px; border-top: 1px solid rgba(183, 113, 55, 0.28); }
+.install-page__steps h2 { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 0 18px; color: var(--color-charcoal, #1c1b19); font-size: 1.2rem; }
+.install-page__steps h2 img { width: 38px; height: 38px; object-fit: contain; border-radius: 50%; }
+.install-page__steps h3 { margin: 30px 0 14px; color: var(--color-copper, #b77137); font-size: 1rem; }
+.install-page__steps ol { display: grid; gap: 22px; margin: 0; padding: 0; list-style: none; }
+.install-page__steps figure { margin: 0 auto; max-width: 380px; }
+.install-page__steps figure img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 12px 28px rgba(28, 27, 25, 0.18); }
+.install-page__steps figcaption { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; text-align: right; }
+.install-page__steps figcaption span { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; background: var(--color-copper, #b77137); font-weight: 800; }
+.install-page__steps figcaption p { margin: 2px 0 0; color: #4d463d; line-height: 1.9; font-size: 0.93rem; }
