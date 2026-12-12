@@ -42,17 +42,21 @@
 .install-page__button:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .install-page__success { padding: 14px 18px; border-radius: 12px; color: #17633e; background: #e8f6ee; font-weight: 700; }
 .install-page__message, .install-page__hint { margin: 16px auto 0; max-width: 470px; color: #6d675d; font-size: 0.88rem; line-height: 1.9; }
-.install-page__guide { margin-top: 24px; padding: 18px; border-radius: 14px; text-align: right; color: #4d463d; background: #fbf4eb; line-height: 1.9; }
-.install-page__guide strong { color: var(--color-charcoal, #1c1b19); }
-.install-page__guide ol { margin: 10px 0 0; padding-inline-start: 24px; }
-.install-page__guide li { margin: 9px 0; padding-inline-start: 3px; }
-.install-page__guide b { color: var(--color-charcoal, #1c1b19); direction: ltr; unicode-bidi: embed; }
-.install-page__step-icon { display: inline-flex; width: 25px; height: 25px; align-items: center; justify-content: center; margin: 0 5px; vertical-align: middle; border-radius: 7px; color: var(--color-copper, #b77137); background: rgba(183, 113, 55, 0.12); }
-.install-page__step-icon svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.install-page__walkthroughs { display: grid; gap: 22px; margin: 28px 0; text-align: right; }
+.install-page__walkthrough { padding: clamp(16px, 4vw, 24px); border: 1px solid rgba(183, 113, 55, 0.22); border-radius: 20px; background: #fbf4eb; }
+.install-page__walkthrough-heading { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto; text-align: center; }
+.install-page__walkthrough-heading img { width: 36px; height: 36px; object-fit: contain; border-radius: 50%; }
+.install-page__walkthrough-heading h2 { margin: 0; color: var(--color-charcoal, #1c1b19); font-size: clamp(1.1rem, 3vw, 1.3rem); line-height: 1.6; }
+.install-page__walkthrough-steps { display: grid; gap: 18px; margin: 18px 0 0; padding: 0; list-style: none; }
+.install-page__walkthrough-step { padding: 16px; border: 1px solid rgba(28, 27, 25, 0.08); border-radius: 16px; background: #fff; }
+.install-page__walkthrough-image { display: block; width: min(100%, 360px); height: auto; margin: 0 auto 14px; border-radius: 12px; background: #1c1b19; box-shadow: 0 12px 28px rgba(28, 27, 25, 0.14); }
+.install-page__walkthrough-copy h3 { margin: 0 0 7px; color: var(--color-charcoal, #1c1b19); font-size: 1rem; line-height: 1.7; }
+.install-page__walkthrough-copy p { margin: 0; color: #625e55; line-height: 2; }
 .install-page__links { display: flex; justify-content: center; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
 .install-page__links a { color: var(--color-copper, #b77137); font-size: 0.9rem; font-weight: 700; }
 
 @media (max-width: 520px) {
   .install-page__videos { grid-template-columns: 1fr; }
   .install-page__video { max-height: 540px; }
+  .install-page__walkthrough-step { padding: 12px; }
 }
