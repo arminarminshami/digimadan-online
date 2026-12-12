@@ -55,3 +55,8 @@
 .install-page__steps figcaption { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; text-align: right; }
 .install-page__steps figcaption span { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; background: var(--color-copper, #b77137); font-weight: 800; }
 .install-page__steps figcaption p { margin: 2px 0 0; color: #4d463d; line-height: 1.9; font-size: 0.93rem; }
+
+.install-page__jump { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0 0 28px; }
+.install-page__jump button { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 8px; border: 1.5px solid var(--color-copper, #b77137); border-radius: 14px; color: var(--color-charcoal, #1c1b19); background: #fbf4eb; font: inherit; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
+.install-page__jump img { flex: none; width: 30px; height: 30px; object-fit: contain; border-radius: 50%; }
+.install-page__steps { scroll-margin-top: 110px; }

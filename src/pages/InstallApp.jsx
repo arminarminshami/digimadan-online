@@ -116,8 +116,21 @@ export default function InstallApp() {
           با نصب اپلیکیشن، آگهی‌های معدنی، قیمت‌های بازار و خدمات دیجی‌معدن را سریع‌تر و مثل یک برنامه از صفحه اصلی گوشی باز کنید.
         </p>
 
+        <nav className="install-page__jump" aria-label="انتخاب راهنمای نصب">
+          {GUIDES.map((guide) => (
+            <button
+              key={guide.key}
+              type="button"
+              onClick={() => document.getElementById(`guide-${guide.key}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+            >
+              <img src={guide.logo} alt="" />
+              {guide.title}
+            </button>
+          ))}
+        </nav>
+
         {GUIDES.map((guide) => (
-          <div key={guide.key} className="install-page__steps">
+          <div key={guide.key} id={`guide-${guide.key}`} className="install-page__steps">
             <h2>
               <img src={guide.logo} alt={guide.logoAlt} />
               {guide.title}
