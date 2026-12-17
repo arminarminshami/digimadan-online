@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { supabase } from '../lib/supabaseClient'
 import AdCard from './AdCard'
 import { LoadingBlock, EmptyBlock, ErrorBlock } from './StatusBlocks'
+import { getPublishedAdsPage } from '../services/publicAdsService'
 import './LatestAdsPager.css'
 
 const PAGE_SIZE = 18 // صفحه‌بندی کامل؛ تصاویر خارج از viewport lazy هستند
@@ -41,23 +41,17 @@ export default function LatestAdsPager() {
     const from = (page - 1) * PAGE_SIZE
     const to = from + PAGE_SIZE - 1
 
-    // همان فیلتر لیست آگهی‌ها: فقط آگهی‌های منتشرشده، مرتب از جدید به قدیم
-    supabase
-      .from('ads')
-      // estimated برای صفحهٔ اصلی سریع‌تر از planned است و برای صفحه‌بندی کافی است.
-      .select('id,title,images,category,province,base_price,status,ad_type', { count: 'estimated' })
-      .in('status', ['published', 'live'])
-      .eq('is_archived', false)
-      .order('ranked_at', { ascending: false })
-      .range(from, to)
-      .then(({ data, count, error: err }) => {
+    // همان فیلتر لیست آگهی‌ها با REST سبک؛ بدون بارگذاری کلاینت Supabase در bundle اولیه.
+    getPublishedAdsPage({ from, to })
+      .then(({ data, total }) => {
         if (cancelled) return
-        if (err) {
-          setError(true)
-        } else {
-          setAds(data || [])
-          setTotal(count || 0)
-        }
+        setAds(data || [])
+        setTotal(total || 0)
+        setLoading(false)
+      })
+      .catch(() => {
+        if (cancelled) return
+        setError(true)
         setLoading(false)
       })
 

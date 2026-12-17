@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../admin/AuthContext'
-import { logout } from '../services/authService'
-import { getMyProfile } from '../services/profileService'
 import PriceTicker from './PriceTicker'
 import './Header.css'
 
@@ -150,7 +148,7 @@ export default function Header() {
       return
     }
     let mounted = true
-    getMyProfile(user.id)
+    import('../services/profileService').then(({ getMyProfile }) => getMyProfile(user.id))
       .then((profile) => {
         if (!mounted || !profile) return
         const name = profile.full_name || [profile.first_name, profile.last_name].filter(Boolean).join(' ')
@@ -186,6 +184,7 @@ export default function Header() {
   }, [openKey])
 
   async function handleLogout() {
+    const { logout } = await import('../services/authService')
     await logout()
     navigate('/')
   }

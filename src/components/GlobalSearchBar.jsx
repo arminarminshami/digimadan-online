@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { globalSearch } from '../services/searchService'
 import './GlobalSearchBar.css'
 
 const MAX_PER_GROUP = 3
@@ -37,7 +36,8 @@ export default function GlobalSearchBar() {
     }
     setLoading(true)
     const timer = setTimeout(() => {
-      globalSearch(query)
+      import('../services/searchService')
+        .then(({ globalSearch }) => globalSearch(query))
         .then((data) => {
           setResults(data)
           setOpen(true)

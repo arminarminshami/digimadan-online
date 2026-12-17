@@ -1,8 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AuthProvider } from './admin/AuthContext'
-import ProtectedRoute from './admin/ProtectedRoute'
-import AdminLayout from './admin/AdminLayout'
 import PublicLayout from './components/PublicLayout'
 
 import { HomeEntry, DashboardEntry, ServicesEntry, PostAdEntry } from './app/entries'
@@ -29,7 +27,8 @@ const InstallApp = lazy(() => import('./pages/InstallApp'))
 
 const AdminLogin = lazy(() => import('./admin/pages/AdminLogin'))
 const AdminDashboard = lazy(() => import('./admin/pages/AdminDashboard'))
-import { AdminHomeEntry } from './admin/app/entries'
+const AdminShell = lazy(() => import('./admin/AdminShell'))
+const AdminHomeEntry = lazy(() => import('./admin/app/entries').then(({ AdminHomeEntry: Entry }) => ({ default: Entry })))
 const AdminAdsList = lazy(() => import('./admin/pages/AdminAdsList'))
 const AdminAdForm = lazy(() => import('./admin/pages/AdminAdForm'))
 const AdminUsersList = lazy(() => import('./admin/pages/AdminUsersList'))
@@ -68,14 +67,6 @@ function ScrollToTop() {
     window.scrollTo(0, 0)
   }, [location.pathname])
   return null
-}
-
-function AdminShell({ children }) {
-  return (
-    <ProtectedRoute>
-      <AdminLayout>{children}</AdminLayout>
-    </ProtectedRoute>
-  )
 }
 
 export default function App() {

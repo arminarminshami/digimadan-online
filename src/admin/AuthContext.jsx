@@ -1,5 +1,4 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import { getCurrentSession, onAuthStateChange, logout } from '../services/authService'
 
 const AuthContext = createContext(undefined)
 
@@ -19,15 +18,21 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    let alive = true
     let unsubscribe
+    let authApi
 
     async function init() {
       try {
-        const s = await getCurrentSession()
+        // کلاینت کامل Supabase فقط بعد از mount برنامه لازم است؛
+        // کاربر مهمان نباید آن را در bundle اولیه دانلود کند.
+        authApi = await import('../services/authService')
+        const s = await authApi.getCurrentSession()
+        if (!alive) return
         if (s) {
           if (isSessionExpired()) {
             localStorage.removeItem(LOGIN_AT_KEY)
-            await logout()
+            await authApi.logout()
             setSession(null)
           } else {
             if (!localStorage.getItem(LOGIN_AT_KEY)) {
@@ -39,34 +44,39 @@ export function AuthProvider({ children }) {
           setSession(null)
         }
       } catch {
-        setSession(null)
+        if (alive) setSession(null)
       } finally {
-        setLoading(false)
+        if (alive) setLoading(false)
       }
     }
     init()
 
-    unsubscribe = onAuthStateChange((s, event) => {
-      if (event === 'SIGNED_IN') {
-        localStorage.setItem(LOGIN_AT_KEY, String(Date.now()))
-      }
-      if (event === 'SIGNED_OUT') {
-        localStorage.removeItem(LOGIN_AT_KEY)
-      }
-      setSession(s)
-      setLoading(false)
+    import('../services/authService').then((api) => {
+      if (!alive) return
+      authApi = api
+      unsubscribe = api.onAuthStateChange((s, event) => {
+        if (event === 'SIGNED_IN') {
+          localStorage.setItem(LOGIN_AT_KEY, String(Date.now()))
+        }
+        if (event === 'SIGNED_OUT') {
+          localStorage.removeItem(LOGIN_AT_KEY)
+        }
+        setSession(s)
+        setLoading(false)
+      })
     })
 
     // هر بار کاربر برمی‌گردد به تب سایت، انقضای ۳ روزه را دوباره چک کن
     function handleVisibility() {
       if (document.visibilityState === 'visible' && isSessionExpired()) {
         localStorage.removeItem(LOGIN_AT_KEY)
-        logout().then(() => setSession(null))
+        authApi?.logout().then(() => alive && setSession(null))
       }
     }
     document.addEventListener('visibilitychange', handleVisibility)
 
     return () => {
+      alive = false
       unsubscribe && unsubscribe()
       document.removeEventListener('visibilitychange', handleVisibility)
     }
