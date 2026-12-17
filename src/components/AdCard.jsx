@@ -25,7 +25,7 @@ export default function AdCard({ ad, eagerImage = false }) {
   return (
     <Link to={`/ads/${ad.id}`} className="ad-card">
       <div className="ad-card__image-wrap">
-        <img src={cover} alt={ad.title} loading={eagerImage ? 'eager' : 'lazy'} decoding="async" />
+        <img src={cover} alt={ad.title} loading={eagerImage ? 'eager' : 'lazy'} decoding="async" fetchPriority={eagerImage ? 'low' : 'auto'} />
         <span className="ad-card__category">{categoryLabel}</span>
         <span className={'ad-card__type-badge' + (isBuy ? ' ad-card__type-badge--buy' : '')}>
           {isBuy ? 'آگهی خرید' : 'آگهی فروش'}

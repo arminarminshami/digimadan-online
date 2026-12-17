@@ -30,7 +30,8 @@ async function uploadToBucket(bucket, file, onProgress) {
     xhr.setRequestHeader('Authorization', `Bearer ${accessToken}`)
     xhr.setRequestHeader('apikey', import.meta.env.VITE_SUPABASE_ANON_KEY)
     xhr.setRequestHeader('x-upsert', 'false')
-    xhr.setRequestHeader('cache-control', '3600')
+    // نام فایل‌ها یکتا هستند؛ کش طولانی باعث می‌شود تصاویر تکراری دوباره دانلود نشوند.
+    xhr.setRequestHeader('cache-control', '31536000')
     xhr.setRequestHeader('content-type', file.type || 'application/octet-stream')
     xhr.upload.onprogress = (event) => {
       if (event.lengthComputable) onProgress?.(Math.round((event.loaded / event.total) * 100))
@@ -53,13 +54,20 @@ export async function uploadAdImage(file, onProgress) {
 
 export async function uploadMultipleAdImages(files, onProgress) {
   const list = Array.from(files)
-  const uploads = []
-  for (let i = 0; i < list.length; i += 1) {
-    uploads.push(await uploadAdImage(list[i], (fileProgress) => {
-      onProgress?.(Math.round(((i + fileProgress / 100) / list.length) * 100))
-    }))
+  if (list.length === 0) return []
+
+  // در اینترنت کم‌سرعت، انتظار برای پایان هر فایل پشت‌سرهم زمان کلی را زیاد می‌کند.
+  // آپلود هم‌زمان، بدون کاهش کیفیت، زمان انتظار کاربر را برای چند تصویر کم می‌کند.
+  const progress = new Array(list.length).fill(0)
+  const updateProgress = (index, value) => {
+    progress[index] = value
+    const total = progress.reduce((sum, current) => sum + current, 0)
+    onProgress?.(Math.round(total / list.length))
   }
-  return uploads
+
+  return Promise.all(list.map((file, index) =>
+    uploadAdImage(file, (fileProgress) => updateProgress(index, fileProgress))
+  ))
 }
 
 // آپلود عکس پروفایل کاربر — نیازمند باکت storage به نام profile-images

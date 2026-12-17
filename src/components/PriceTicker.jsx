@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { getAllPrices } from '../services/priceService'
+import { getTickerPrices } from '../services/priceTickerService'
 import './PriceTicker.css'
 
 const DISPLAY_KEYS = ['ir_gold_24k', 'cu', 'xagusd', 'pb', 'zn', 'mn']
@@ -12,14 +12,15 @@ export default function PriceTicker({ variant = 'default' }) {
 
   useEffect(() => {
     let alive = true
-    const load = () => getAllPrices().then((rows) => {
+    const controller = new AbortController()
+    const load = () => getTickerPrices({ signal: controller.signal }).then((rows) => {
       if (!alive) return
       const keys = variant === 'board' ? BOARD_KEYS : DISPLAY_KEYS
       setItems(keys.map((key) => rows.find((item) => item.key === key)).filter(Boolean))
     }).catch(() => {})
     load()
     const timer = setInterval(load, 5 * 60e3)
-    return () => { alive = false; clearInterval(timer) }
+    return () => { alive = false; clearInterval(timer); controller.abort() }
   }, [variant])
 
   if (!items.length) return null

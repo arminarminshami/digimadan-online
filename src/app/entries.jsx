@@ -1,11 +1,13 @@
+import { lazy } from 'react'
 import { Navigate, useSearchParams } from 'react-router-dom'
 import { APP_MODE } from './appMode'
-import Home from '../pages/Home'
-import Dashboard from '../pages/Dashboard'
-import AppHome from './AppHome'
-import AppAccount from './AppAccount'
-import AppServices from './AppServices'
-import AppPostAd from './AppPostAd'
+
+const Home = lazy(() => import('../pages/Home'))
+const Dashboard = lazy(() => import('../pages/Dashboard'))
+const AppHome = lazy(() => import('./AppHome'))
+const AppAccount = lazy(() => import('./AppAccount'))
+const AppServices = lazy(() => import('./AppServices'))
+const AppPostAd = lazy(() => import('./AppPostAd'))
 
 // در حالت اپلیکیشن: صفحه‌ی خانه‌ی آیکونی؛ در سایت معمولی: همان صفحه‌ی قبلی
 export function HomeEntry() {

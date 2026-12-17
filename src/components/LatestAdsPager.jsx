@@ -5,7 +5,7 @@ import AdCard from './AdCard'
 import { LoadingBlock, EmptyBlock, ErrorBlock } from './StatusBlocks'
 import './LatestAdsPager.css'
 
-const PAGE_SIZE = 18 // ۳ ردیف × ۶ آگهی
+const PAGE_SIZE = 18 // صفحه‌بندی کامل؛ تصاویر خارج از viewport lazy هستند
 
 // لیست صفحه‌ها با «…» برای وقتی که صفحه‌ها زیاد است: ۱ … ۴ ۵ ۶ … ۱۲
 function buildPageList(current, total) {
@@ -44,7 +44,8 @@ export default function LatestAdsPager() {
     // همان فیلتر لیست آگهی‌ها: فقط آگهی‌های منتشرشده، مرتب از جدید به قدیم
     supabase
       .from('ads')
-      .select('id,title,images,category,province,base_price,status,ad_type', { count: 'planned' })
+      // estimated برای صفحهٔ اصلی سریع‌تر از planned است و برای صفحه‌بندی کافی است.
+      .select('id,title,images,category,province,base_price,status,ad_type', { count: 'estimated' })
       .in('status', ['published', 'live'])
       .eq('is_archived', false)
       .order('ranked_at', { ascending: false })
@@ -97,8 +98,8 @@ export default function LatestAdsPager() {
 
       {!error && ads.length > 0 && (
         <div className={'ad-grid ad-grid--six' + (loading ? ' ad-grid--loading' : '')}>
-          {ads.map((ad, index) => (
-            <AdCard key={ad.id} ad={ad} eagerImage={index < 6} />
+            {ads.map((ad, index) => (
+            <AdCard key={ad.id} ad={ad} eagerImage={index < 2} />
           ))}
         </div>
       )}
